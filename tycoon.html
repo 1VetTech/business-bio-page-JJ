@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Topology Tycoon ★ 1VETTECH COMMAND HUB</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0a1f44',
+            brandDeep: '#07142e',
+            brandBlue: '#1d4ed8',
+            brandCrimson: '#c8102e',
+            brandEmerald: '#10b981'
+          },
+          fontFamily: {
+            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  
+</head>
+<body>
+  <div class="stripe-bar" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
+          1VT
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
+            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
+            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
+          🌙 Dark Mode
+        </button>
+        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <span id="calLockIcon">🔒</span>
+          <span>Private Ops &amp; Calendar</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+        </div>
+        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+          ADMIN
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span id="globalToastMsg">Ready</span>
+  </div>
+  <section class="flex-1 bg-gradient-to-b from-[#13386e] via-[#0b1e3f] to-[#06122a] text-white py-6 px-3">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#0d5c46] to-[#0a3a5c] border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-xl">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🤠</span>
+          <span class="text-3xl">🐿️</span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-200 block">1VetTech Edition</span>
+            <strong class="text-amber-300 text-base sm:text-lg font-display">ERIC C. JAMES ("JJ") — Topology Tycoon</strong>
+          </div>
+        </div>
+        <button type="button" onclick="resetTycoonGame()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/25 cursor-pointer">
+          🔄 New Game (2–4 Players)
+        </button>
+      </div>
+
+      <div id="ty-players" class="flex flex-wrap justify-center gap-2"></div>
+
+      <div id="tycoon-board">
+        <div id="tycoon-center">
+          <h2 class="font-display text-lg sm:text-2xl text-[#0b4a2f] leading-tight">1VETTECH<br>TOPOLOGY TYCOON</h2>
+          <div class="flex gap-3 text-3xl sm:text-5xl">
+            <span id="ty-d1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white shadow flex items-center justify-center text-red-600">⚀</span>
+            <span id="ty-d2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white shadow flex items-center justify-center text-blue-600">⚀</span>
+          </div>
+          <button type="button" id="ty-roll" class="px-6 py-2.5 rounded-xl bg-[#0b6b45] hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
+            🎲 Roll Dice
+          </button>
+          <div class="flex gap-2 text-[10px] sm:text-xs font-bold text-white">
+            <span class="px-2.5 py-1 rounded bg-[#3a7bd5] shadow">🃏 SYS-USE DECK</span>
+            <span class="px-2.5 py-1 rounded bg-[#0d5c46] shadow">📢 1VETTECH ADS</span>
+          </div>
+          <div id="ty-status" class="text-xs sm:text-sm font-bold text-brandNavy"></div>
+          <div id="ty-log" class="text-[11px] text-slate-700 max-h-20 overflow-hidden leading-snug"></div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/85 border border-cyan-500/30 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="font-mono font-bold text-cyan-300">UDP PORT 67 • DHCP SERVER &amp; STARVATION</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">
+            Clients broadcast <code class="text-emerald-300">DHCPDISCOVER</code> to UDP port 67. Mitigate DHCP starvation and rogue servers with <strong>DHCP Snooping</strong> and <strong>Port Security</strong>.
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="font-mono font-bold text-amber-300">NETWORK SEGMENTATION &amp; VLAN ISOLATION</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">
+            Isolating traffic across VLANs, subnets, and DMZs shrinks broadcast domains and limits lateral movement.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ty-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs items-center justify-center p-4">
+      <div id="ty-modal-box" class="bg-white text-brandNavy rounded-2xl p-6 max-w-md w-full border-t-8 border-brandCrimson shadow-2xl space-y-3"></div>
+    </div>
+  </section>
+  <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
+        <div class="flex items-center gap-2.5">
+          <span id="drawerHeaderIcon" class="text-lg">🔒</span>
+          <div>
+            <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
+            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
+      </div>
+      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
+    </div>
+  </div>
+
+  <div class="stripe-bar mt-auto" aria-hidden="true"></div>
+  <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 space-y-2.5">
+      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
+        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
+        <span class="text-slate-600">•</span>
+        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
+        <span class="text-slate-600">•</span>
+        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
+        <span class="text-slate-600">•</span>
+        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
+        <span class="text-slate-600">•</span>
+        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
+        <span class="text-slate-600">•</span>
+        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
+      </div>
+      <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/tycoon.js"></script>
+</body>
+</html>

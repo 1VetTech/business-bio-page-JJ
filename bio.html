@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eric C. James ("JJ") ★ 1VetTech & Bio</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0a1f44',
+            brandDeep: '#07142e',
+            brandBlue: '#1d4ed8',
+            brandCrimson: '#c8102e',
+            brandEmerald: '#10b981'
+          },
+          fontFamily: {
+            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  
+</head>
+<body>
+  <div class="stripe-bar" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
+          1VT
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
+            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
+            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
+          🌙 Dark Mode
+        </button>
+        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <span id="calLockIcon">🔒</span>
+          <span>Private Ops &amp; Calendar</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+        </div>
+        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+          ADMIN
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span id="globalToastMsg">Ready</span>
+  </div>
+  <main class="flex-1">
+    <section class="bg-gradient-to-br from-brandNavy via-[#102c61] to-brandDeep text-white py-12 sm:py-16 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandCrimson/25 border border-rose-400/40 text-rose-200 text-xs font-bold uppercase tracking-wider">
+            ★ U.S. Army Veteran • SFC, Ret. • CompTIA Network+
+          </div>
+          <h1 class="font-display text-4xl sm:text-6xl tracking-tight leading-none">
+            Eric C. <span class="text-rose-400">James</span> <span class="text-2xl sm:text-4xl text-amber-300">("JJ")</span>
+          </h1>
+          <p class="text-base sm:text-lg font-bold text-emerald-300 tracking-wide">
+            Founder &amp; Principal Cybersecurity Architect • 1VetTech Infrastructure LLC
+          </p>
+          <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Retired U.S. Army Sergeant First Class bringing military accountability, zero-trust network architecture, structured cabling, and practical cybersecurity to organizations across <strong>LaGrange, Georgia</strong>, <strong>Georgia</strong>, and <strong>Alabama</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#bio-enterprise" class="px-5 py-2.5 rounded-xl bg-brandCrimson hover:bg-rose-700 text-white font-bold text-sm shadow transition">Explore 1VetTech</a>
+            <a href="#bio-radio" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition">Network Warrior Radio</a>
+            <a href="#bio-jeopardy" class="px-5 py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-600 text-brandDeep font-extrabold text-sm transition">Play 1Vet Jeopardy</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-brandDeep/80 border-2 border-white/20 rounded-2xl p-4 shadow-2xl space-y-3">
+            <div class="aspect-video rounded-xl overflow-hidden bg-slate-900 border border-white/15">
+              <svg class="w-full h-full" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="340" fill="#e9eff5"/>
+                <rect x="0" y="285" width="640" height="55" fill="#8b98a8"/>
+                <rect x="45" y="140" width="330" height="145" fill="#0a1f44"/>
+                <rect x="45" y="132" width="330" height="8" fill="#0e7490"/>
+                <text x="65" y="172" fill="#38bdf8" font-family="sans-serif" font-weight="800" font-size="22">1VET<tspan fill="#ffffff">TECH</tspan></text>
+                <text x="65" y="195" fill="#cbd5e1" font-family="sans-serif" font-size="11">Protecting data. Empowering veterans.</text>
+                <rect x="68" y="212" width="280" height="58" fill="#cbd5e1" stroke="#0e7490" stroke-width="3"/>
+                <rect x="375" y="100" width="145" height="185" fill="#cbd5e1" stroke="#0a1f44" stroke-width="3"/>
+                <path d="M447 72 L485 88 V135 C485 160 447 178 447 178 C447 178 409 160 409 135 V88 Z" fill="#0e7490" stroke="#0a1f44" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-300 flex items-center justify-between">
+              <span><strong class="text-emerald-400">1VetTech Infrastructure LLC</strong> — NOC &amp; Shield Portal</span>
+              <span class="font-mono text-[11px] text-slate-400">GA &amp; AL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bio-profile" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="font-display text-2xl sm:text-3xl text-brandNavy dark:text-white">Biography &amp; Leadership</h2>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Eric C. James ("JJ") is a retired U.S. Army Sergeant First Class and founder of 1VetTech Infrastructure LLC. He holds CompTIA Network+, is completing a B.S. in Computer Science (Cybersecurity) at Columbus State University (with coursework at Barton Community College), and interned with the Maneuver Center of Excellence (MCoE) at Fort Moore.
+          </p>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            His Army service includes the 10th Mountain Division at Fort Drum, Senior Aviation Operations NCO, and OB/GYN NCOIC, alongside commercial operations leadership at The Mattress and Appliance Spot in LaGrange, Georgia.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <h3 class="font-display text-lg text-brandNavy dark:text-white mb-4">Archival Profile Facts</h3>
+          <ul class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <li class="py-2.5 flex justify-between gap-4"><span class="font-bold text-brandCrimson uppercase text-xs">Name / Callsign</span><span class="font-medium">Eric C. James ("JJ")</span></li>
+            <li class="py-2.5 flex justify-between gap-4"><span class="font-bold text-brandCrimson uppercase text-xs">Home Base</span><span class="font-medium">LaGrange, Georgia</span></li>
+            <li class="py-2.5 flex justify-between gap-4"><span class="font-bold text-brandCrimson uppercase text-xs">Service Area</span><span class="font-medium">Georgia &amp; Alabama</span></li>
+            <li class="py-2.5 flex justify-between gap-4"><span class="font-bold text-brandCrimson uppercase text-xs">Military Rank</span><span class="font-medium">U.S. Army SFC (Ret.)</span></li>
+            <li class="py-2.5 flex justify-between gap-4"><span class="font-bold text-brandCrimson uppercase text-xs">Enterprise</span><span class="font-medium">1VetTech Infrastructure LLC</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bio-enterprise" class="bg-slate-100/80 dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl text-brandNavy dark:text-white">Core Pillars &amp; Tools From the Field</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandCrimson"><h3 class="font-display text-lg mb-1">Enterprise IT</h3><p class="text-xs text-slate-600 dark:text-slate-400">Reliable business networks, switching, routing, and operational systems.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandBlue"><h3 class="font-display text-lg mb-1">Structured Cabling</h3><p class="text-xs text-slate-600 dark:text-slate-400">Clean physical plant installations starting at Layer 1.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandCrimson"><h3 class="font-display text-lg mb-1">Zero-Trust Networks</h3><p class="text-xs text-slate-600 dark:text-slate-400">VLAN segmentation, least privilege, and continuous verification.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandBlue"><h3 class="font-display text-lg mb-1">Cybersecurity Consulting</h3><p class="text-xs text-slate-600 dark:text-slate-400">Practical risk reduction and modernization for SMBs.</p></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandEmerald"><h3 class="font-display text-lg mb-1">Defender PrimeScan (DPST)</h3><p class="text-xs text-slate-600 dark:text-slate-400">In-house security scanning and inspection tooling.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandEmerald"><h3 class="font-display text-lg mb-1">IDA Assistant</h3><p class="text-xs text-slate-600 dark:text-slate-400">Privacy-first local AI assistant workflow.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandEmerald"><h3 class="font-display text-lg mb-1">Vanguard Managed Watch</h3><p class="text-xs text-slate-600 dark:text-slate-400">Continuous security operations oversight and triage.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandEmerald"><h3 class="font-display text-lg mb-1">Mission Time Suite</h3><p class="text-xs text-slate-600 dark:text-slate-400">Operational dashboard suite for disciplined mission execution.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bio-radio" class="bg-brandNavy text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Same Network. Different Day.</span>
+          <h2 class="font-display text-2xl sm:text-4xl mt-1">Network Warrior Radio</h2>
+        </div>
+
+        <div class="bg-brandDeep/80 border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div id="nw-count" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track 1 of 11</div>
+          <h3 id="nw-title" class="font-display text-2xl sm:text-3xl">Troubleshoot The Game</h3>
+          <p id="nw-focus" class="text-xs sm:text-sm text-slate-300">Focus: Systematic fault isolation and step-by-step verification.</p>
+          <div class="flex items-center gap-3">
+            <button type="button" id="nw-prev" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏮</button>
+            <button type="button" id="nw-play" class="w-14 h-14 rounded-full bg-brandCrimson hover:bg-rose-700 text-white text-lg font-bold flex items-center justify-center shadow-lg transition cursor-pointer">▶</button>
+            <button type="button" id="nw-next" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏭</button>
+            <div class="flex-1 flex items-center gap-2 text-xs text-slate-300 ml-2">
+              <span id="nw-cur">0:00</span>
+              <input id="nw-bar" type="range" min="0" max="100" value="0" class="flex-1 accent-emerald-400 cursor-pointer" />
+              <span id="nw-dur">3:01</span>
+            </div>
+          </div>
+          <audio id="nw-audio" preload="none"></audio>
+          <ul id="nw-playlist" class="divide-y divide-white/10 max-h-60 overflow-y-auto border border-white/10 rounded-xl bg-brandNavy/60 text-xs sm:text-sm"></ul>
+        </div>
+
+        <div id="bio-jeopardy" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-brandDeep/80 border border-white/15 rounded-2xl p-5 space-y-3">
+            <h3 class="font-display text-xl">Interactive 7-Layer OSI Stack</h3>
+            <div class="space-y-1.5">
+              <button type="button" onclick="selectOsiLayer(7)" class="w-full px-3.5 py-2 rounded-lg bg-brandBlue text-left text-xs font-bold flex justify-between cursor-pointer"><span>L7 Application</span><span class="opacity-80">HTTP/S, DNS, SSH</span></button>
+              <button type="button" onclick="selectOsiLayer(6)" class="w-full px-3.5 py-2 rounded-lg bg-brandNavy border border-brandBlue/60 text-left text-xs font-bold flex justify-between cursor-pointer"><span>L6 Presentation</span><span class="opacity-80">TLS, Encoding</span></button>
+              <button type="button" onclick="selectOsiLayer(5)" class="w-full px-3.5 py-2 rounded-lg bg-brandBlue text-left text-xs font-bold flex justify-between cursor-pointer"><span>L5 Session</span><span class="opacity-80">Session Control</span></button>
+              <button type="button" onclick="selectOsiLayer(4)" class="w-full px-3.5 py-2 rounded-lg bg-brandNavy border border-brandBlue/60 text-left text-xs font-bold flex justify-between cursor-pointer"><span>L4 Transport</span><span class="opacity-80">TCP / UDP Ports</span></button>
+              <button type="button" onclick="selectOsiLayer(3)" class="w-full px-3.5 py-2 rounded-lg bg-brandBlue text-left text-xs font-bold flex justify-between cursor-pointer"><span>L3 Network</span><span class="opacity-80">IP &amp; Routing</span></button>
+              <button type="button" onclick="selectOsiLayer(2)" class="w-full px-3.5 py-2 rounded-lg bg-brandNavy border border-brandBlue/60 text-left text-xs font-bold flex justify-between cursor-pointer"><span>L2 Data Link</span><span class="opacity-80">MAC &amp; 802.1Q</span></button>
+              <button type="button" onclick="selectOsiLayer(1)" class="w-full px-3.5 py-2 rounded-lg bg-brandCrimson text-left text-xs font-bold flex justify-between cursor-pointer"><span>L1 Physical</span><span class="opacity-80">Copper, Fiber, RF</span></button>
+            </div>
+            <div id="osi-readout" class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200">
+              Click any OSI layer above to inspect PDU format and troubleshooting focus.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-brandDeep/80 border border-white/15 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">CompTIA Network+ (N10-009)</span>
+                <h3 class="font-display text-xl">1Vet Jeopardy Practice Engine</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="resetJeopardyBoard()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer">🔄 Reset</button>
+                <div class="px-3.5 py-1.5 rounded-xl bg-brandNavy border border-amber-400/40 font-mono text-sm font-bold text-amber-300">
+                  Score: $<span id="jep-score">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="jep-board" class="grid grid-cols-5 gap-1.5 text-center text-xs"></div>
+
+            <div class="p-4 rounded-xl bg-brandNavy border border-white/15 space-y-3">
+              <div id="jep-clue-meta" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Select any dollar tile above to launch a Network+ clue</div>
+              <p id="jep-clue-text" class="text-sm text-white font-medium">Test your N10-009 readiness across Concepts, Implementation, Operations, Security, and Troubleshooting.</p>
+              <div id="jep-answer-area" class="hidden flex flex-col sm:flex-row gap-2">
+                <input id="jep-input" onkeydown="if(event.key==='Enter')submitJeopardyAnswer()" type="text" placeholder="Type your answer (e.g., 443, 802.1Q, DHCP, OSPF)..." class="flex-1 px-3 py-2 rounded-lg bg-brandDeep border border-white/25 text-white text-xs focus:outline-none focus:border-emerald-400" />
+                <button type="button" onclick="submitJeopardyAnswer()" class="px-4 py-2 rounded-lg bg-brandEmerald text-brandDeep font-extrabold text-xs cursor-pointer">Submit Answer</button>
+              </div>
+              <div id="jep-feedback" class="text-xs font-semibold text-amber-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
+        <div class="flex items-center gap-2.5">
+          <span id="drawerHeaderIcon" class="text-lg">🔒</span>
+          <div>
+            <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
+            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
+      </div>
+      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
+    </div>
+  </div>
+
+  <div class="stripe-bar mt-auto" aria-hidden="true"></div>
+  <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 space-y-2.5">
+      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
+        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
+        <span class="text-slate-600">•</span>
+        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
+        <span class="text-slate-600">•</span>
+        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
+        <span class="text-slate-600">•</span>
+        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
+        <span class="text-slate-600">•</span>
+        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
+        <span class="text-slate-600">•</span>
+        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
+      </div>
+      <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

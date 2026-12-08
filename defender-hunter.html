@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Defender Hunter Tool ★ 1VETTECH COMMAND HUB</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0a1f44',
+            brandDeep: '#07142e',
+            brandBlue: '#1d4ed8',
+            brandCrimson: '#c8102e',
+            brandEmerald: '#10b981'
+          },
+          fontFamily: {
+            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  
+</head>
+<body>
+  <div class="stripe-bar" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
+          1VT
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
+            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
+            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
+          🌙 Dark Mode
+        </button>
+        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <span id="calLockIcon">🔒</span>
+          <span>Private Ops &amp; Calendar</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+        </div>
+        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+          ADMIN
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span id="globalToastMsg">Ready</span>
+  </div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="bg-brandNavy text-white rounded-2xl p-6 sm:p-8 space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">1VETTECH LLC • Daily Protection</span>
+      <h1 class="font-display text-3xl sm:text-5xl">Defender Hunter <span class="text-rose-400">Tool.</span></h1>
+      <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+        AI-assisted support for daily security checks, paired with human review and monitoring by the 1VetTech LLC Squirrel Chaser workflow.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="https://www.linkedin.com/in/erickasmileyjames/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-brandCrimson hover:bg-rose-700 text-white text-xs sm:text-sm font-bold">Connect on LinkedIn ↗</a>
+        <a href="bio.html" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold">Meet the Founder →</a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2">
+        <h2 class="font-display text-lg">01. Install Assistance</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Setup and configuration support for home labs, workstations, and small business environments.</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2">
+        <h2 class="font-display text-lg">02. Daily AI Support</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Surfaces telemetry and security observations during daily operational checks.</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2">
+        <h2 class="font-display text-lg">03. Human Monitoring</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pairs automated tooling with human review and judgment—never replacing dedicated incident response.</p>
+      </div>
+    </div>
+  </main>
+  <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
+        <div class="flex items-center gap-2.5">
+          <span id="drawerHeaderIcon" class="text-lg">🔒</span>
+          <div>
+            <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
+            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
+      </div>
+      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
+    </div>
+  </div>
+
+  <div class="stripe-bar mt-auto" aria-hidden="true"></div>
+  <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 space-y-2.5">
+      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
+        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
+        <span class="text-slate-600">•</span>
+        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
+        <span class="text-slate-600">•</span>
+        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
+        <span class="text-slate-600">•</span>
+        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
+        <span class="text-slate-600">•</span>
+        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
+        <span class="text-slate-600">•</span>
+        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
+      </div>
+      <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

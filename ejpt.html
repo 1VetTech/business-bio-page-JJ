@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>eJPT v2 Command Hub ★ 1VETTECH COMMAND HUB</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0a1f44',
+            brandDeep: '#07142e',
+            brandBlue: '#1d4ed8',
+            brandCrimson: '#c8102e',
+            brandEmerald: '#10b981'
+          },
+          fontFamily: {
+            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  
+</head>
+<body>
+  <div class="stripe-bar" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
+          1VT
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
+            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
+            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
+          🌙 Dark Mode
+        </button>
+        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <span id="calLockIcon">🔒</span>
+          <span>Private Ops &amp; Calendar</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+        </div>
+        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+          ADMIN
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span id="globalToastMsg">Ready</span>
+  </div>
+  <section class="flex-1 bg-[#090d16] text-slate-200 py-6 px-4">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
+            eJPT
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-lg sm:text-xl text-white">eJPT v2 Exam Prep &amp; Command Hub</h1>
+              <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">45Q PRACTICAL</span>
+            </div>
+            <p class="text-xs text-slate-400">48-Hour Hands-On Lab • Open-Book • Web App &amp; Recon Expanded</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Lab Readiness</div>
+            <div id="ejpt-readiness-txt" class="text-xs sm:text-sm font-mono font-bold text-cyan-400">0% (0/24 Skills)</div>
+          </div>
+          <div class="w-24 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="ejpt-readiness-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchEjptTab('overview')" id="ejpt-tab-overview" class="ejpt-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 cursor-pointer">📋 Methodology &amp; Briefing</button>
+        <button type="button" onclick="switchEjptTab('planner')" id="ejpt-tab-planner" class="ejpt-sub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">🧭 Study Plan Generator</button>
+        <button type="button" onclick="switchEjptTab('skills')" id="ejpt-tab-skills" class="ejpt-sub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">✅ 24-Skill Tracker</button>
+        <button type="button" onclick="switchEjptTab('cheatsheet')" id="ejpt-tab-cheatsheet" class="ejpt-sub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">⌨️ Open-Book Cheat Sheet</button>
+        <button type="button" onclick="switchEjptTab('notes')" id="ejpt-tab-notes" class="ejpt-sub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">🗒️ Exam Host &amp; Creds Log</button>
+      </div>
+
+      <div id="ejpt-view-overview" class="ejpt-view grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white text-base">⚡ 5-Step Practical Engagement Flow</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-cyan-400">01. Host Discovery &amp; Nmap:</strong> Sweep subnets (<code class="text-emerald-300">-sn</code>), run full port scans (<code class="text-emerald-300">-p- -sC -sV</code>).</div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-cyan-400">02. Service &amp; Web Enumeration:</strong> Probe SMB shares, FTP, MySQL, Gobuster web paths, and SQLi parameters.</div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-cyan-400">03. Exploitation &amp; Cred Harvesting:</strong> Metasploit, manual web exploits, Hydra brute-force, and local hash dumping.</div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-cyan-400">04. Pivoting &amp; Routing:</strong> Check dual-homed NICs, run Meterpreter <code class="text-emerald-300">autoroute</code> + SOCKS proxy.</div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-emerald-400">05. Cross-Reference All 45 Questions:</strong> Log every host, banner, and credential as you go.</div>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white text-base">🛡️ eJPT v2 Exam Specs &amp; Habits</h2>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Questions</span><strong class="text-xl text-cyan-400 font-mono">45 Dynamic</strong></div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Time Window</span><strong class="text-xl text-emerald-400 font-mono">48 Hours</strong></div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed bg-amber-950/30 border border-amber-500/30 p-3.5 rounded-xl">
+            <strong class="text-amber-300 block mb-1">v2 Update Advisory:</strong>
+            Focus on hands-on enumeration, web application testing, and network pivoting reps over passive note-reading.
+          </p>
+        </div>
+      </div>
+
+      <div id="ejpt-view-planner" class="ejpt-view hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Networking Level</label>
+            <select id="ejpt-net" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate" selected>Intermediate (Network+)</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">CTF / Lab Experience</label>
+            <select id="ejpt-ctf" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="none" selected>First Pentest Cert</option>
+              <option value="some">Some THM / HTB Rooms</option>
+              <option value="regular">10+ Boxes Rooted</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Weekly Study Hours</label>
+            <select id="ejpt-hrs" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="6">6 hrs / week</option>
+              <option value="12" selected>12 hrs / week</option>
+              <option value="18">18+ hrs / week</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" onclick="renderEjptPlan()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">⚡ Generate Study Roadmap</button>
+        <div id="ejpt-plan-out" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div id="ejpt-view-skills" class="ejpt-view hidden space-y-4">
+        <div id="ejpt-skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div id="ejpt-view-cheatsheet" class="ejpt-view hidden space-y-4">
+        <input id="ejpt-cmd-search" oninput="renderEjptCommands()" type="text" placeholder="Filter commands (nmap, smbclient, gobuster, sqlmap, hydra, autoroute)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+        <div id="ejpt-cmd-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div id="ejpt-view-notes" class="ejpt-view hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-bold text-white text-sm">Exam-Day Host, Port &amp; Credential Tracker</h2>
+          <button type="button" onclick="exportEjptMarkdown()" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer">📋 Copy All as Markdown</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <input id="ejpt-ip" type="text" placeholder="Host IP (10.10.14.22)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white" />
+          <input id="ejpt-os" type="text" placeholder="OS / Role (Ubuntu Web)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          <input id="ejpt-ports" type="text" placeholder="Ports (22, 80, 445)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white" />
+          <input id="ejpt-creds" type="text" placeholder="Creds / Hash" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white" />
+          <button type="button" onclick="addEjptHost()" class="px-3 py-2 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">+ Log Host</button>
+        </div>
+        <div id="ejpt-host-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </section>
+  <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
+        <div class="flex items-center gap-2.5">
+          <span id="drawerHeaderIcon" class="text-lg">🔒</span>
+          <div>
+            <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
+            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
+      </div>
+      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
+    </div>
+  </div>
+
+  <div class="stripe-bar mt-auto" aria-hidden="true"></div>
+  <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 space-y-2.5">
+      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
+        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
+        <span class="text-slate-600">•</span>
+        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
+        <span class="text-slate-600">•</span>
+        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
+        <span class="text-slate-600">•</span>
+        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
+        <span class="text-slate-600">•</span>
+        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
+        <span class="text-slate-600">•</span>
+        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
+        <span class="text-slate-600">•</span>
+        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
+      </div>
+      <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/ejpt.js"></script>
+</body>
+</html>
