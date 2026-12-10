@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>¡HolaMundo! Spanish Lab ★ 1VETTECH COMMAND HUB</title>
-  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       TAILWIND THEME CONFIG
+       Edit brand colors or fonts here when updating 1VETTECH styling.
+       ===================================================================== -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -30,10 +34,30 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/site.css" />
-  
+
+  <!-- =====================================================================
+       INLINE SITE STYLES (Replaces missing assets/site.css)
+       ===================================================================== -->
+  <style>
+    .stripe-bar {
+      height: 6px;
+      background: linear-gradient(
+        90deg,
+        #c8102e 0%,
+        #c8102e 33.33%,
+        #ffffff 33.33%,
+        #ffffff 66.66%,
+        #0a1f44 66.66%,
+        #0a1f44 100%
+      );
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-brandDeep text-slate-900 dark:text-slate-100 font-sans">
+
+  <!-- =====================================================================
+       GLOBAL HEADER & PRIMARY NAVIGATION
+       ===================================================================== -->
   <div class="stripe-bar" aria-hidden="true"></div>
   <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -65,7 +89,14 @@
     <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
         <div class="flex items-center gap-1.5">
-          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a>
+          <a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech &amp; Bio</a>
+          <a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a>
+          <a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a>
+          <a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🌎 ¡HolaMundo!</a>
+          <a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a>
+          <a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a>
+          <a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
         </div>
         <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
           ADMIN
@@ -74,12 +105,19 @@
     </nav>
   </header>
 
+  <!-- Toast Banner -->
   <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
     <span id="globalToastMsg">Ready</span>
   </div>
+
+  <!-- =====================================================================
+       MAIN SPANISH LAB WORKSPACE
+       ===================================================================== -->
   <section class="flex-1 bg-slate-50 dark:bg-brandDeep py-6 px-4">
     <div class="max-w-6xl mx-auto space-y-6">
+
+      <!-- Lab Header & Controls -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white font-display text-xl flex items-center justify-center shadow">
@@ -87,7 +125,7 @@
           </div>
           <div>
             <h1 class="font-display text-xl text-brandNavy dark:text-white">¡HolaMundo! Interactive Spanish Lab</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Greetings, Introductions ("Nombre"), Directions, Web Speech Audio &amp; 3x3 Town Mini-Map</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Greetings, Introductions ("Nombre"), Directions, Audio, Quiz Bank &amp; 2-Month Conversation Exam</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -97,9 +135,13 @@
           <span id="es-mastery-badge" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
             0% Mastery
           </span>
+          <button type="button" onclick="resetEsProgress()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-500 hover:text-rose-600 cursor-pointer">
+            Reset
+          </button>
         </div>
       </div>
 
+      <!-- Module Selector Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <button type="button" onclick="selectEsModule('greetings')" id="es-mod-greetings" class="es-mod-card p-4 rounded-2xl border-2 border-orange-500 bg-white dark:bg-slate-900 text-left shadow-xs cursor-pointer">
           <div class="text-xs font-bold text-orange-600 uppercase">Module 1</div>
@@ -118,16 +160,21 @@
         </button>
       </div>
 
+      <!-- Activity Tabs (Powered by assets/spanish-quiz.js & assets/spanish-exam.js) -->
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="selectEsActivity('phrases')" id="es-act-phrases" class="es-act-btn px-4 py-2 rounded-xl bg-brandNavy text-white text-xs font-bold cursor-pointer">🔊 Phrasebook &amp; Audio</button>
         <button type="button" onclick="selectEsActivity('flashcards')" id="es-act-flashcards" class="es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer">🃏 Flashcards</button>
         <button type="button" onclick="selectEsActivity('quiz')" id="es-act-quiz" class="es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer">❓ Practice Quiz</button>
+        <button type="button" onclick="selectEsActivity('exam')" id="es-act-exam" class="es-act-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🗣️ Conversation Exam</button>
         <button type="button" onclick="selectEsActivity('minimap')" id="es-act-minimap" class="es-act-btn hidden px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">🧭 3x3 Town Mini-Map</button>
       </div>
 
+      <!-- Dynamic Workspace Container -->
       <div id="es-workspace"></div>
     </div>
   </section>
+
+  <!-- Private Ops Drawer -->
   <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
       <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
@@ -135,15 +182,19 @@
           <span id="drawerHeaderIcon" class="text-lg">🔒</span>
           <div>
             <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
-            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
+            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local session</p>
           </div>
         </div>
         <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
       </div>
-      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
+      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-3 text-xs">
+        <p class="font-bold text-brandNavy dark:text-white">Modular Asset Mode Active</p>
+        <p class="text-slate-600 dark:text-slate-300">Quiz bank lives in <code>assets/spanish-quiz.js</code> and conversation exam drills live in <code>assets/spanish-exam.js</code>.</p>
+      </div>
     </div>
   </div>
 
+  <!-- Global Footer -->
   <div class="stripe-bar mt-auto" aria-hidden="true"></div>
   <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
     <div class="max-w-7xl mx-auto px-4 space-y-2.5">
@@ -168,7 +219,235 @@
       <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
     </div>
   </footer>
-  <script src="assets/site.js"></script>
-  <script src="assets/spanish.js"></script>
+
+  <!-- =====================================================================
+       CORE LAB CONTROLLER (Coordinates Phrasebook, Flashcards, Quiz & Exam)
+       ===================================================================== -->
+  <script>
+    const ES_CORE_CONFIG = {
+      themeStorageKey: '1vt_theme',
+      masteryStorageKey: '1vt_es_mastered',
+      speechLang: 'es-ES'
+    };
+
+    const ES_MAP_CELLS = [
+      { code: 'N1', label: 'Bank', es: 'El banco está a la izquierda.' },
+      { code: 'N2', label: 'Town Square', es: 'La plaza está todo recto.' },
+      { code: 'N3', label: 'Café', es: 'El café está a la derecha.' },
+      { code: 'M1', label: 'School', es: 'La escuela está a la izquierda.' },
+      { code: 'M2', label: 'You (Center)', es: 'Estás aquí en el centro.' },
+      { code: 'M3', label: 'Post Office', es: 'El correo está a la derecha.' },
+      { code: 'L1', label: 'Park', es: 'El parque está en la esquina.' },
+      { code: 'L2', label: 'Market', es: 'El mercado está cerca de aquí.' },
+      { code: 'L3', label: 'Pharmacy', es: 'La farmacia está a la derecha.' }
+    ];
+
+    let esModule = 'greetings';
+    let esActivity = 'phrases';
+    let esSpeed = 1.0;
+    let flashIndex = 0;
+    let flashFlipped = false;
+    let mastered = new Set(JSON.parse(localStorage.getItem(ES_CORE_CONFIG.masteryStorageKey) || '[]'));
+
+    function showToast(msg) {
+      const toast = document.getElementById('globalToast');
+      const label = document.getElementById('globalToastMsg');
+      if (!toast || !label) return;
+      label.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem(ES_CORE_CONFIG.themeStorageKey) === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    function toggleGlobalTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(ES_CORE_CONFIG.themeStorageKey, isDark ? 'dark' : 'light');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    function openPrivateDrawer() {
+      document.getElementById('privateDrawerBackdrop')?.classList.remove('hidden');
+    }
+
+    function closePrivateDrawer() {
+      document.getElementById('privateDrawerBackdrop')?.classList.add('hidden');
+    }
+
+    function recordMastery(key) {
+      mastered.add(key);
+      localStorage.setItem(ES_CORE_CONFIG.masteryStorageKey, JSON.stringify([...mastered]));
+      updateMastery();
+    }
+
+    function updateMastery() {
+      const bank = window.ES_QUIZ_BANK || {};
+      const exam = window.ES_EXAM_SCENARIOS || {};
+      let total = 0;
+      Object.values(bank).forEach((m) => {
+        total += (m.phrases?.length || 0) + (m.quiz?.length || 0);
+      });
+      Object.values(exam).forEach((s) => {
+        total += (s.turns?.length || 0);
+      });
+      const pct = Math.min(100, Math.round((mastered.size / Math.max(1, total)) * 100));
+      const badge = document.getElementById('es-mastery-badge');
+      if (badge) badge.textContent = `${pct}% Mastery`;
+    }
+
+    function resetEsProgress() {
+      mastered.clear();
+      localStorage.removeItem(ES_CORE_CONFIG.masteryStorageKey);
+      if (typeof window.resetQuizBankState === 'function') window.resetQuizBankState();
+      if (typeof window.resetExamState === 'function') window.resetExamState();
+      updateMastery();
+      renderEsWorkspace();
+      showToast('Spanish lab progress reset');
+    }
+
+    function toggleSpanishSpeed() {
+      esSpeed = esSpeed === 1.0 ? 0.75 : 1.0;
+      const btn = document.getElementById('es-speed-btn');
+      if (btn) btn.textContent = `🔊 ${esSpeed.toFixed(1)}x Speed`;
+      showToast(`Audio speed set to ${esSpeed.toFixed(1)}x`);
+    }
+
+    function speakSpanish(text, masteryKey = null) {
+      if (masteryKey) recordMastery(masteryKey);
+      if (!('speechSynthesis' in window)) {
+        showToast(`Spanish: "${text}"`);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = ES_CORE_CONFIG.speechLang;
+      utter.rate = esSpeed;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function selectEsModule(mod) {
+      esModule = mod;
+      flashIndex = 0;
+      flashFlipped = false;
+
+      document.querySelectorAll('.es-mod-card').forEach((el) => {
+        el.classList.remove('border-orange-500', 'shadow-xs');
+        el.classList.add('border-slate-200', 'dark:border-slate-800');
+      });
+      const active = document.getElementById(`es-mod-${mod}`);
+      if (active) {
+        active.classList.remove('border-slate-200', 'dark:border-slate-800');
+        active.classList.add('border-orange-500', 'shadow-xs');
+      }
+
+      const mapBtn = document.getElementById('es-act-minimap');
+      if (mapBtn) mapBtn.classList.toggle('hidden', mod !== 'directions');
+      if (mod !== 'directions' && esActivity === 'minimap') esActivity = 'phrases';
+
+      renderEsWorkspace();
+    }
+
+    function selectEsActivity(act) {
+      esActivity = act;
+      flashFlipped = false;
+
+      document.querySelectorAll('.es-act-btn').forEach((btn) => {
+        if (btn.id === 'es-act-minimap' || btn.id === 'es-act-exam') return;
+        btn.className = 'es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer';
+      });
+      const selected = document.getElementById(`es-act-${act}`);
+      if (selected && act !== 'minimap' && act !== 'exam') {
+        selected.className = 'es-act-btn px-4 py-2 rounded-xl bg-brandNavy text-white text-xs font-bold cursor-pointer';
+      }
+
+      renderEsWorkspace();
+    }
+
+    function renderEsWorkspace() {
+      const box = document.getElementById('es-workspace');
+      const bank = window.ES_QUIZ_BANK || {};
+      const mod = bank[esModule];
+      if (!box || !mod) return;
+
+      if (esActivity === 'phrases') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${mod.phrases.map((p) => `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-2">
+                <div class="space-y-1.5">
+                  <div class="font-display text-base text-brandNavy dark:text-white">${p.es}</div>
+                  <div class="text-sm font-semibold text-slate-700 dark:text-slate-200">${p.en}</div>
+                  <div class="text-xs text-slate-500">${p.note}</div>
+                </div>
+                <button type="button" onclick="speakSpanish('${p.es.replace(/'/g, "\\'")}', '${esModule}:phrase:${p.es.replace(/'/g, "\\'")}')" class="self-start mt-2 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold cursor-pointer">
+                  ▶ Listen
+                </button>
+              </div>
+            `).join('')}
+          </div>`;
+        return;
+      }
+
+      if (esActivity === 'flashcards') {
+        const card = mod.phrases[flashIndex % mod.phrases.length];
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-4 max-w-xl mx-auto">
+            <div class="text-xs uppercase font-bold text-slate-400">${mod.title} • Card ${flashIndex + 1} of ${mod.phrases.length}</div>
+            <div class="py-4 font-display text-2xl text-brandNavy dark:text-white">${flashFlipped ? card.en : card.es}</div>
+            <div class="text-xs text-slate-500">${flashFlipped ? card.note : 'Click Flip Card to check English meaning'}</div>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button type="button" onclick="flashFlipped = !flashFlipped; renderEsWorkspace();" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Flip Card</button>
+              <button type="button" onclick="speakSpanish('${card.es.replace(/'/g, "\\'")}', '${esModule}:card:${flashIndex}')" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold cursor-pointer">🔊 Speak</button>
+              <button type="button" onclick="flashIndex = (flashIndex + 1) % ${mod.phrases.length}; flashFlipped = false; renderEsWorkspace();" class="px-4 py-2 rounded-xl bg-brandNavy text-white text-xs font-bold cursor-pointer">Next →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (esActivity === 'quiz' && typeof window.renderQuizSection === 'function') {
+        box.innerHTML = window.renderQuizSection(esModule);
+        return;
+      }
+
+      if (esActivity === 'exam' && typeof window.renderExamSection === 'function') {
+        box.innerHTML = window.renderExamSection(esModule);
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-base">3x3 Town Mini-Map</h2>
+            <span class="text-xs text-slate-500">Click any sector to hear directions in Spanish</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            ${ES_MAP_CELLS.map((cell) => `
+              <button type="button" onclick="speakSpanish('${cell.es.replace(/'/g, "\\'")}', 'map:${cell.code}')" class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-left space-y-1 cursor-pointer">
+                <div class="font-mono text-[11px] text-indigo-600">${cell.code}</div>
+                <div class="font-bold text-sm">${cell.label}</div>
+                <div class="text-xs text-slate-500">${cell.es}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    applySavedTheme();
+    updateMastery();
+    renderEsWorkspace();
+  </script>
+
+  <!-- Asset 1: Quiz Question Bank & Quiz Engine -->
+  <script src="assets/spanish-quiz.js"></script>
+  <!-- Asset 2: Two-Month Conversation Exam & Dialogue Simulator -->
+  <script src="assets/spanish-exam.js"></script>
 </body>
 </html>
