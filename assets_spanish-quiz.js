@@ -1,6 +1,6 @@
 // ============================================================================
 // assets/spanish-quiz.js
-// Holds the Spanish phrasebook & 18-question quiz bank (6 per module).
+// Holds the Spanish phrasebook, grammar notes, and beginner quiz bank.
 // HOW TO ADD MORE QUESTIONS:
 //   Append an object { q, options, answer, explain } inside `quiz: [ ... ]`.
 // HOW TO ADD A NEW MODULE:
@@ -11,150 +11,252 @@
 window.ES_QUIZ_BANK = {
   greetings: {
     title: 'Greetings & Politeness',
+    grammar: [
+      {
+        title: 'Use tú with friends; use usted to be polite',
+        explanation: 'Estás and tienes speak to one person informally. Está and tiene are polite forms. When unsure, usted is a safe, respectful choice.',
+        example: 'Informal: ¿Cómo estás?  •  Polite: ¿Cómo está usted?'
+      },
+      {
+        title: 'Make a request polite with por favor',
+        explanation: 'Put por favor at the beginning or end of a request. Gracias means thank you; de nada means you are welcome.',
+        example: '¿Puede ayudarme, por favor?  •  Gracias.  •  De nada.'
+      }
+    ],
     phrases: [
       { es: 'Hola, ¿cómo estás?', en: 'Hello, how are you?', note: 'Informal greeting for friends & peers' },
       { es: 'Buenos días', en: 'Good morning', note: 'Used from sunrise until noon' },
       { es: 'Buenas tardes', en: 'Good afternoon', note: 'Used from noon until sunset' },
       { es: 'Por favor y gracias', en: 'Please and thank you', note: 'Essential everyday courtesy' },
       { es: 'Mucho gusto', en: 'Nice to meet you', note: 'Standard polite response' },
-      { es: 'Disculpe, ¿tiene un momento?', en: 'Excuse me, do you have a moment?', note: 'Polite way to get attention' }
+      { es: 'Disculpe, ¿tiene un momento?', en: 'Excuse me, do you have a moment?', note: 'Polite way to get attention' },
+      { es: '¿Puede ayudarme, por favor?', en: 'Can you help me, please?', note: 'Polite request; puede is the usted form' },
+      { es: 'No entiendo.', en: 'I do not understand.', note: 'Useful phrase when you need someone to slow down or explain' }
     ],
     quiz: [
       {
         q: 'How do you say "Good morning" in Spanish?',
         options: ['Buenas noches', 'Buenos días', 'Hasta luego', 'Mucho gusto'],
         answer: 1,
-        explain: '"Buenos días" is used in the morning until noon.'
+        explain: '"Buenos días" is the usual greeting in the morning.',
+        audioEs: 'Buenos días'
       },
       {
         q: 'Which phrase means "Hello, how are you?" (informal)?',
         options: ['¿Dónde está?', 'Hola, ¿cómo estás?', '¿Cómo te llamas?', 'Buenas tardes'],
         answer: 1,
-        explain: '"¿Cómo estás?" asks "How are you?" informally.'
+        explain: '"¿Cómo estás?" asks "How are you?" informally. Use "¿Cómo está?" to be more formal.',
+        audioEs: 'Hola, ¿cómo estás?'
       },
       {
         q: 'What is the best polite reply right after meeting someone?',
         options: ['A la izquierda', 'Mucho gusto', 'Buenos días', 'Disculpe'],
         answer: 1,
-        explain: '"Mucho gusto" means "Nice to meet you."'
+        explain: '"Mucho gusto" means "Nice to meet you."',
+        audioEs: 'Mucho gusto'
       },
       {
         q: 'How do you say "Please and thank you"?',
         options: ['Por favor y gracias', 'Hola y adiós', 'Buenas tardes', 'De nada'],
         answer: 0,
-        explain: '"Por favor" = please; "gracias" = thank you.'
+        explain: '"Por favor" = please; "gracias" = thank you.',
+        audioEs: 'Por favor y gracias'
       },
       {
         q: 'Which greeting fits 3:00 PM in the afternoon?',
         options: ['Buenos días', 'Buenas tardes', 'Buenas noches', 'Hasta mañana'],
         answer: 1,
-        explain: '"Buenas tardes" covers afternoon hours.'
+        explain: '"Buenas tardes" is used in the afternoon and early evening; exact timing varies by region.',
+        audioEs: 'Buenas tardes'
       },
       {
         q: 'How do you politely say "Excuse me, do you have a moment?"',
         options: ['Disculpe, ¿tiene un momento?', '¿Cómo te llamas?', 'A la derecha', 'Me llamo JJ'],
         answer: 0,
-        explain: '"Disculpe" is a polite way to say "Excuse me."'
+        explain: '"Disculpe" is a polite way to get someone’s attention. "¿Tiene...?" is the polite usted form.',
+        audioEs: 'Disculpe, ¿tiene un momento?'
+      },
+      {
+        q: 'You need help and want to ask politely. What can you say?',
+        options: ['¿Puede ayudarme, por favor?', 'No entiendo', 'Buenos días', 'Mucho gusto'],
+        answer: 0,
+        explain: '"¿Puede ayudarme, por favor?" means "Can you help me, please?"',
+        audioEs: '¿Puede ayudarme, por favor?'
+      },
+      {
+        q: 'What can you say when you do not understand?',
+        options: ['De nada', 'No entiendo', 'Buenas tardes', 'Me llamo'],
+        answer: 1,
+        explain: '"No entiendo" means "I do not understand." You can add "¿Puede repetir, por favor?" to ask someone to repeat.',
+        audioEs: 'No entiendo'
       }
     ]
   },
 
   names: {
     title: 'Names & Introductions',
+    grammar: [
+      {
+        title: 'Say your name with me llamo',
+        explanation: 'Me llamo literally means "I call myself" and is the most common way to introduce your name.',
+        example: 'Me llamo Ana.  •  ¿Cómo te llamas?'
+      },
+      {
+        title: 'Use ser de to say where you are from',
+        explanation: 'Soy is the "I am" form of ser. Use soy de + place for your origin; use estoy en + place to say where you are right now.',
+        example: 'Soy de Georgia.  •  Estoy en Atlanta.'
+      }
+    ],
     phrases: [
       { es: '¿Cómo te llamas?', en: 'What is your name?', note: 'Informal ("What do you call yourself?")' },
       { es: 'Me llamo JJ.', en: 'My name is JJ.', note: 'Most common way to introduce yourself' },
       { es: '¿Cuál es tu nombre?', en: 'What is your name? (Nombre)', note: 'Direct question using "nombre"' },
       { es: 'Mi nombre es Eric.', en: 'My name is Eric.', note: 'Clear, formal or semi-formal intro' },
       { es: 'Soy de Georgia.', en: 'I am from Georgia.', note: 'State where you are from' },
-      { es: '¿Y tú? ¿Cómo te llamas?', en: 'And you? What is your name?', note: 'Keep the conversation going' }
+      { es: '¿Y tú? ¿Cómo te llamas?', en: 'And you? What is your name?', note: 'Keep the conversation going' },
+      { es: 'Hablo un poco de español.', en: 'I speak a little Spanish.', note: 'A useful phrase for setting expectations as a beginner' },
+      { es: '¿Puede repetir, por favor?', en: 'Can you repeat that, please?', note: 'Polite request using the usted form' }
     ],
     quiz: [
       {
         q: 'Which phrase asks for someone\'s name using the word "nombre"?',
         options: ['¿Cómo te llamas?', '¿Cuál es tu nombre?', '¿Dónde está?', '¿Cómo estás?'],
         answer: 1,
-        explain: '"¿Cuál es tu nombre?" translates directly to "What is your name?"'
+        explain: '"¿Cuál es tu nombre?" asks "What is your name?" "Tu" is informal; "su" is more formal.',
+        audioEs: '¿Cuál es tu nombre?'
       },
       {
         q: 'How do you say "My name is JJ" using the verb llamarse?',
         options: ['Soy JJ', 'Me llamo JJ', 'Tu nombre es JJ', 'Mucho gusto JJ'],
         answer: 1,
-        explain: '"Me llamo..." is the standard everyday introduction.'
+        explain: '"Me llamo..." is the standard everyday introduction.',
+        audioEs: 'Me llamo JJ'
       },
       {
         q: 'What does "¿Cómo te llamas?" literally mean?',
         options: ['Where do you live?', 'How do you call yourself?', 'How old are you?', 'Where are you from?'],
         answer: 1,
-        explain: 'Spanish uses the reflexive verb "llamarse" (to call oneself).'
+        explain: 'Llamarse means "to call oneself"; "te llamas" is the informal you form.',
+        audioEs: '¿Cómo te llamas?'
       },
       {
         q: 'How do you tell someone "I am from Georgia"?',
         options: ['Estoy en Georgia', 'Soy de Georgia', 'Me llamo Georgia', 'Voy a Georgia'],
         answer: 1,
-        explain: '"Soy de..." expresses origin or hometown/state.'
+        explain: '"Soy de..." expresses where you are from. Use "estoy en" for where you are right now.',
+        audioEs: 'Soy de Georgia'
       },
       {
         q: 'How do you return the question politely after giving your name?',
         options: ['¿Dónde está?', '¿Y tú? ¿Cómo te llamas?', 'Por favor', 'A la izquierda'],
         answer: 1,
-        explain: '"¿Y tú?" means "And you?" to keep dialogue flowing.'
+        explain: '"¿Y tú?" means "And you?" and keeps the conversation flowing.',
+        audioEs: '¿Y tú? ¿Cómo te llamas?'
       },
       {
         q: 'Which sentence means "My name is Eric"?',
         options: ['Mi nombre es Eric', 'Tu nombre es Eric', '¿Cuál es tu nombre?', 'Soy de Eric'],
         answer: 0,
-        explain: '"Mi nombre es..." = "My name is..."'
+        explain: '"Mi nombre es..." means "My name is..."',
+        audioEs: 'Mi nombre es Eric'
+      },
+      {
+        q: 'How do you say that you speak a little Spanish?',
+        options: ['Hablo un poco de español', 'Soy de español', 'Me llamo español', '¿Dónde está el español?'],
+        answer: 0,
+        explain: '"Hablo" means "I speak." Add "un poco de" for "a little."',
+        audioEs: 'Hablo un poco de español'
+      },
+      {
+        q: 'How can you politely ask someone to repeat something?',
+        options: ['¿Cómo te llamas?', '¿Puede repetir, por favor?', 'Soy de Georgia', 'Mucho gusto'],
+        answer: 1,
+        explain: '"¿Puede repetir, por favor?" is a polite way to ask someone to repeat.',
+        audioEs: '¿Puede repetir, por favor?'
       }
     ]
   },
 
   directions: {
     title: 'Finding a Place & Map',
+    grammar: [
+      {
+        title: 'Ask where something is with ¿Dónde está...?',
+        explanation: 'Dónde means "where." Use está (from estar) for the location of a person or place.',
+        example: '¿Dónde está el baño?  •  Está cerca de aquí.'
+      },
+      {
+        title: 'Give a direction with a la',
+        explanation: 'Use a la izquierda for "to the left" and a la derecha for "to the right." The article la is part of both expressions.',
+        example: 'Siga todo recto, por favor. Luego, a la derecha.'
+      }
+    ],
     phrases: [
       { es: '¿Dónde está la biblioteca?', en: 'Where is the library?', note: 'Ask the location of any building' },
       { es: 'A la derecha', en: 'To the right', note: 'Turn or look to the right' },
       { es: 'A la izquierda', en: 'To the left', note: 'Turn or look to the left' },
-      { es: 'Todo recto / Derecho', en: 'Straight ahead', note: 'Continue straight on the street' },
+      { es: 'Siga todo recto.', en: 'Go straight ahead.', note: 'Polite/formal instruction; "sigue" is informal' },
       { es: 'Está cerca de aquí.', en: 'It is close to here.', note: 'Short walking distance' },
-      { es: 'Está en la esquina.', en: 'It is on the corner.', note: 'Useful street landmark' }
+      { es: 'Está en la esquina.', en: 'It is on the corner.', note: 'Useful street landmark' },
+      { es: '¿Dónde está el baño?', en: 'Where is the bathroom?', note: 'A practical question; the word for bathroom varies by region' },
+      { es: '¿Puede ayudarme?', en: 'Can you help me?', note: 'Polite way to ask for help' }
     ],
     quiz: [
       {
         q: 'What does "A la izquierda" mean?',
         options: ['Straight ahead', 'To the right', 'To the left', 'On the corner'],
         answer: 2,
-        explain: '"Izquierda" means left.'
+        explain: '"Izquierda" means left. The full direction is "a la izquierda."',
+        audioEs: 'A la izquierda'
       },
       {
         q: 'How do you ask "Where is the library?"',
         options: ['¿Cómo está la biblioteca?', '¿Dónde está la biblioteca?', '¿Qué es la biblioteca?', '¿Quién está allí?'],
         answer: 1,
-        explain: '"¿Dónde está...?" is used for physical locations.'
+        explain: '"¿Dónde está...?" asks where a place is. Está comes from estar, used here for location.',
+        audioEs: '¿Dónde está la biblioteca?'
       },
       {
         q: 'Which phrase tells someone to go "To the right"?',
         options: ['A la izquierda', 'Todo recto', 'A la derecha', 'Cerca de aquí'],
         answer: 2,
-        explain: '"Derecha" means right.'
+        explain: '"Derecha" means right. Say "a la derecha" for "to the right."',
+        audioEs: 'A la derecha'
       },
       {
         q: 'What does "Todo recto" tell a driver or walker to do?',
         options: ['Turn around', 'Go straight ahead', 'Stop at the corner', 'Turn left'],
         answer: 1,
-        explain: '"Todo recto" means straight ahead.'
+        explain: '"Todo recto" means straight ahead. "Siga todo recto" is a polite way to tell someone to continue straight.',
+        audioEs: 'Siga todo recto'
       },
       {
         q: 'How do you say "It is close to here"?',
         options: ['Está lejos de aquí', 'Está cerca de aquí', 'Está en la esquina', '¿Dónde está?'],
         answer: 1,
-        explain: '"Cerca de" means near / close to.'
+        explain: '"Cerca de" means near or close to.',
+        audioEs: 'Está cerca de aquí'
       },
       {
         q: 'What does "Está en la esquina" mean?',
         options: ['It is straight ahead', 'It is on the corner', 'It is on the left', 'It is closed'],
         answer: 1,
-        explain: '"La esquina" refers to a street corner.'
+        explain: '"La esquina" means "the corner."',
+        audioEs: 'Está en la esquina'
+      },
+      {
+        q: 'How do you ask where the bathroom is?',
+        options: ['¿Dónde está el baño?', '¿Cómo te llamas?', 'Está cerca de aquí', 'A la derecha'],
+        answer: 0,
+        explain: '"¿Dónde está el baño?" means "Where is the bathroom?" The local word for bathroom may vary.',
+        audioEs: '¿Dónde está el baño?'
+      },
+      {
+        q: 'Which phrase politely asks someone for help?',
+        options: ['Siga todo recto', '¿Puede ayudarme?', 'Está en la esquina', 'A la izquierda'],
+        answer: 1,
+        explain: '"¿Puede ayudarme?" means "Can you help me?" and uses the polite usted form.',
+        audioEs: '¿Puede ayudarme?'
       }
     ]
   }
@@ -267,6 +369,11 @@ window.renderQuizSection = function renderQuizSection(modKey) {
             ${qs.picked === item.answer ? '✓ Correct!' : '✕ Not quite'}
           </div>
           <div class="text-slate-600 dark:text-slate-300">${item.explain}</div>
+          ${item.audioEs ? `
+            <button type="button" onclick="speakSpanish('${item.audioEs.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold cursor-pointer">
+              🔊 Hear the Spanish phrase
+            </button>
+          ` : ''}
           <button type="button" onclick="advanceQuizQuestion('${modKey}')" class="mt-1 px-4 py-2 rounded-lg bg-brandNavy text-white text-xs font-bold cursor-pointer">
             ${qs.index + 1 < total ? 'Next Question →' : 'See Final Score'}
           </button>

@@ -125,7 +125,7 @@
           </div>
           <div>
             <h1 class="font-display text-xl text-brandNavy dark:text-white">¡HolaMundo! Interactive Spanish Lab</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Greetings, Introductions ("Nombre"), Directions, Audio, Quiz Bank &amp; 2-Month Conversation Exam</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Beginner phrases, grammar, pronunciation, quizzes &amp; conversation practice</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -160,10 +160,11 @@
         </button>
       </div>
 
-      <!-- Activity Tabs (Powered by assets/spanish-quiz.js & assets/spanish-exam.js) -->
+      <!-- Activity Tabs (Powered by the Spanish quiz and exam scripts) -->
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="selectEsActivity('phrases')" id="es-act-phrases" class="es-act-btn px-4 py-2 rounded-xl bg-brandNavy text-white text-xs font-bold cursor-pointer">🔊 Phrasebook &amp; Audio</button>
         <button type="button" onclick="selectEsActivity('flashcards')" id="es-act-flashcards" class="es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer">🃏 Flashcards</button>
+        <button type="button" onclick="selectEsActivity('guide')" id="es-act-guide" class="es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer">📘 Grammar + Sounds</button>
         <button type="button" onclick="selectEsActivity('quiz')" id="es-act-quiz" class="es-act-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold cursor-pointer">❓ Practice Quiz</button>
         <button type="button" onclick="selectEsActivity('exam')" id="es-act-exam" class="es-act-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🗣️ Conversation Exam</button>
         <button type="button" onclick="selectEsActivity('minimap')" id="es-act-minimap" class="es-act-btn hidden px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">🧭 3x3 Town Mini-Map</button>
@@ -189,7 +190,7 @@
       </div>
       <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-3 text-xs">
         <p class="font-bold text-brandNavy dark:text-white">Modular Asset Mode Active</p>
-        <p class="text-slate-600 dark:text-slate-300">Quiz bank lives in <code>assets/spanish-quiz.js</code> and conversation exam drills live in <code>assets/spanish-exam.js</code>.</p>
+        <p class="text-slate-600 dark:text-slate-300">Quiz bank lives in <code>assets_spanish-quiz.js</code> and conversation exam drills live in <code>assets_spanish-exam.js</code>.</p>
       </div>
     </div>
   </div>
@@ -223,6 +224,8 @@
   <!-- =====================================================================
        CORE LAB CONTROLLER (Coordinates Phrasebook, Flashcards, Quiz & Exam)
        ===================================================================== -->
+  <script src="assets_spanish-quiz.js"></script>
+  <script src="assets_spanish-exam.js"></script>
   <script>
     const ES_CORE_CONFIG = {
       themeStorageKey: '1vt_theme',
@@ -232,7 +235,7 @@
 
     const ES_MAP_CELLS = [
       { code: 'N1', label: 'Bank', es: 'El banco está a la izquierda.' },
-      { code: 'N2', label: 'Town Square', es: 'La plaza está todo recto.' },
+      { code: 'N2', label: 'Town Square', es: 'La plaza está enfrente.' },
       { code: 'N3', label: 'Café', es: 'El café está a la derecha.' },
       { code: 'M1', label: 'School', es: 'La escuela está a la izquierda.' },
       { code: 'M2', label: 'You (Center)', es: 'Estás aquí en el centro.' },
@@ -323,14 +326,57 @@
     function speakSpanish(text, masteryKey = null) {
       if (masteryKey) recordMastery(masteryKey);
       if (!('speechSynthesis' in window)) {
-        showToast(`Spanish: "${text}"`);
+        showToast('Speech playback is not supported in this browser.');
         return;
       }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = ES_CORE_CONFIG.speechLang;
       utter.rate = esSpeed;
+      const voices = window.speechSynthesis.getVoices();
+      const spanishVoice = voices.find((voice) => voice.lang.toLowerCase() === ES_CORE_CONFIG.speechLang.toLowerCase())
+        || voices.find((voice) => voice.lang.toLowerCase().startsWith('es'));
+      if (spanishVoice) utter.voice = spanishVoice;
+      utter.onerror = (event) => {
+        if (event.error !== 'canceled' && event.error !== 'interrupted') {
+          showToast('Speech playback failed. Check your browser audio settings.');
+        }
+      };
       window.speechSynthesis.speak(utter);
+    }
+
+    function startSpanishDictation() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Speech recognition is not available in this browser. Type your answer instead.');
+        return;
+      }
+
+      const input = document.getElementById('es-exam-input');
+      if (!input) return;
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = ES_CORE_CONFIG.speechLang;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = (event) => {
+        input.value = event.results[0][0].transcript;
+        input.focus();
+        showToast('Speech transcribed. Review it, then submit your answer.');
+      };
+      recognition.onerror = (event) => {
+        const message = event.error === 'not-allowed'
+          ? 'Microphone access was denied. Allow it in your browser, or type your answer.'
+          : 'Could not recognize speech. Try again or type your answer.';
+        showToast(message);
+      };
+
+      try {
+        recognition.start();
+        showToast('Listening for Spanish...');
+      } catch {
+        showToast('Could not start the microphone. Try typing your answer.');
+      }
     }
 
     function selectEsModule(mod) {
@@ -412,6 +458,11 @@
         return;
       }
 
+      if (esActivity === 'guide') {
+        box.innerHTML = renderGuideSection(mod);
+        return;
+      }
+
       if (esActivity === 'quiz' && typeof window.renderQuizSection === 'function') {
         box.innerHTML = window.renderQuizSection(esModule);
         return;
@@ -440,14 +491,55 @@
         </div>`;
     }
 
+    function renderGuideSection(mod) {
+      const pronunciation = [
+        { sound: 'a', rule: 'Like "ah"', example: 'casa' },
+        { sound: 'e', rule: 'Like "eh"', example: 'mesa' },
+        { sound: 'i', rule: 'Like "ee"', example: 'sí' },
+        { sound: 'o', rule: 'Like "oh"', example: 'hola' },
+        { sound: 'u', rule: 'Like "oo"', example: 'uno' },
+        { sound: 'h', rule: 'Usually silent', example: 'hola' },
+        { sound: 'ñ', rule: 'Like "ny" in "canyon"', example: 'niño' },
+        { sound: 'j', rule: 'A breathy sound, like English "h"', example: 'jamón' }
+      ];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+            <h2 class="font-display text-lg text-brandNavy dark:text-white">${mod.title}: Grammar</h2>
+            ${mod.grammar.map((lesson) => `
+              <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1.5">
+                <h3 class="font-bold text-sm">${lesson.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${lesson.explanation}</p>
+                <p class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">${lesson.example}</p>
+                <button type="button" onclick="speakSpanish('${lesson.example.replace(/'/g, "\\'")}')" class="mt-1 px-3 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold cursor-pointer">🔊 Hear example</button>
+              </article>
+            `).join('')}
+          </section>
+
+          <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+            <h2 class="font-display text-lg text-brandNavy dark:text-white">Pronunciation starter</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Spanish vowels stay short and clear. These English hints are approximate; accents vary across Spanish-speaking regions.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${pronunciation.map((item) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm">${item.sound}</span>
+                    <button type="button" onclick="speakSpanish('${item.example}')" class="px-2.5 py-1 rounded-lg bg-orange-500 text-white text-[11px] font-bold cursor-pointer">🔊 ${item.example}</button>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${item.rule}</p>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-slate-500">Audio uses a Spanish voice installed in your browser when available. Use the speed button above to slow it down.</p>
+          </section>
+        </div>`;
+    }
+
     applySavedTheme();
     updateMastery();
     renderEsWorkspace();
   </script>
 
-  <!-- Asset 1: Quiz Question Bank & Quiz Engine -->
-  <script src="assets/spanish-quiz.js"></script>
-  <!-- Asset 2: Two-Month Conversation Exam & Dialogue Simulator -->
-  <script src="assets/spanish-exam.js"></script>
 </body>
 </html>

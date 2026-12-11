@@ -107,6 +107,16 @@ const examProgress = {
   directions: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
 };
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 window.resetExamState = function resetExamState() {
   Object.keys(examProgress).forEach((k) => {
     examProgress[k] = { turnIndex: 0, history: [], completedTurns: 0, finished: false };
@@ -126,10 +136,12 @@ window.submitExamResponse = function submitExamResponse(modKey) {
   }
 
   const currentTurn = scenario.turns[state.turnIndex];
-  const normalized = rawReply.toLowerCase();
-  const matched = currentTurn.requiredAny.some((token) => normalized.includes(token.toLowerCase()));
+  const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const normalized = normalize(rawReply);
+  const matched = currentTurn.requiredAny.some((token) => normalized.includes(normalize(token)));
 
   state.history.push({
+    turnIndex: state.turnIndex,
     speaker: currentTurn.speakerPrompt,
     userReply: rawReply,
     matched,
@@ -142,12 +154,11 @@ window.submitExamResponse = function submitExamResponse(modKey) {
     if (typeof window.recordMastery === 'function') {
       window.recordMastery(`${modKey}:exam:${state.turnIndex}`);
     }
-  }
-
-  if (state.turnIndex + 1 < scenario.turns.length) {
-    state.turnIndex += 1;
-  } else {
-    state.finished = true;
+    if (state.turnIndex + 1 < scenario.turns.length) {
+      state.turnIndex += 1;
+    } else {
+      state.finished = true;
+    }
   }
 
   if (typeof window.renderEsWorkspace === 'function') window.renderEsWorkspace();
@@ -181,10 +192,10 @@ window.renderExamSection = function renderExamSection(modKey) {
         <div class="text-[11px] font-bold uppercase text-slate-400">Conversation Log</div>
         ${state.history.map((entry, idx) => `
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
-            <div class="font-semibold text-brandNavy dark:text-white">Turn ${idx + 1} Partner: "${entry.speaker}"</div>
-            <div class="font-mono text-slate-700 dark:text-slate-200">Your Reply: "${entry.userReply}"</div>
+            <div class="font-semibold text-brandNavy dark:text-white">Turn ${entry.turnIndex + 1} Partner: "${entry.speaker}"</div>
+            <div class="font-mono text-slate-700 dark:text-slate-200">Your Reply: "${escapeHtml(entry.userReply)}"</div>
             <div class="font-bold ${entry.matched ? 'text-emerald-600' : 'text-amber-600'}">
-              ${entry.matched ? '✓ Key phrase hit' : '• Needs key phrase — Try: "' + entry.sampleReply + '"'}
+              ${entry.matched ? '✓ Key phrase found' : '• Try again. Example: "' + entry.sampleReply + '"'}
             </div>
             <div class="text-slate-500 dark:text-slate-400">${entry.coaching}</div>
           </div>
@@ -219,6 +230,7 @@ window.renderExamSection = function renderExamSection(modKey) {
       </div>
 
       <p class="text-xs text-slate-500 dark:text-slate-400">${scenario.goal}</p>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400">Practice mode checks for a useful key phrase, not perfect grammar or pronunciation. A missed phrase stays on the same turn so you can try again.</p>
 
       <!-- Partner Line + Audio Button -->
       <div class="p-4 rounded-xl bg-brandNavy text-white space-y-1.5">
@@ -241,6 +253,7 @@ window.renderExamSection = function renderExamSection(modKey) {
         <label for="es-exam-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
           Your Spanish Response
         </label>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Dictation needs microphone permission and browser support; your browser may process audio through its speech service. Typing always works.</p>
         <input
           id="es-exam-input"
           type="text"
@@ -251,6 +264,9 @@ window.renderExamSection = function renderExamSection(modKey) {
         <div class="flex flex-wrap gap-2 pt-1">
           <button type="button" onclick="submitExamResponse('${modKey}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
             Send Response →
+          </button>
+          <button type="button" onclick="startSpanishDictation()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+            🎙️ Dictate Spanish
           </button>
           <button type="button" onclick="useSampleExamReply('${modKey}')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
             Fill Sample Reply
