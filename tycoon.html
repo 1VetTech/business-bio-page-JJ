@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Topology Tycoon ★ 1VETTECH COMMAND HUB</title>
-  <link rel="icon" href="assets/brand-mark.png" type="image/png" />
+  <!-- Inline SVG Data-URI Favicon so zero external files are needed -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c8102e'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='26'>1VT</text></svg>" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,20 +31,230 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/site.css" />
-  
+  <style>
+    /* ==========================================================================
+       EMBEDDED SITE.CSS & TOPOLOGY TYCOON BOARD ARCHITECTURE
+       ========================================================================== */
+    :root {
+      --board-bg: #d9ead3;
+      --board-border: #0a1f44;
+      --center-bg: #eef7eb;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Patriotic / Tactical Top & Bottom Accent Bar */
+    .stripe-bar {
+      height: 6px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #c8102e 0px,
+        #c8102e 28px,
+        #ffffff 28px,
+        #ffffff 42px,
+        #0a1f44 42px,
+        #0a1f44 70px,
+        #10b981 70px,
+        #10b981 84px
+      );
+    }
+
+    /* Classic 7x7 Perimeter Monopoly-Style Board Grid (24 Spaces) */
+    #tycoon-board {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      padding: 5px;
+      background-color: #07142e;
+      border: 4px solid #f59e0b;
+      border-radius: 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.12);
+      user-select: none;
+    }
+
+    /* Center Courtyard inside the 7x7 Grid (rows 2..6, cols 2..6) */
+    #tycoon-center {
+      grid-column: 2 / 7;
+      grid-row: 2 / 7;
+      background: radial-gradient(circle at center, #f4fbf2 0%, #d6ebd1 100%);
+      border-radius: 12px;
+      border: 2px solid #0b4a2f;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: inset 0 0 25px rgba(11, 74, 47, 0.14);
+      overflow: hidden;
+    }
+
+    /* Individual Perimeter Tile */
+    .ty-tile {
+      position: relative;
+      background-color: #f8fafc;
+      color: #0a1f44;
+      border-radius: 7px;
+      border: 1.5px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ty-tile:hover {
+      transform: scale(1.04);
+      z-index: 15;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .ty-tile.corner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #d97706;
+    }
+
+    .ty-color-band {
+      height: 18%;
+      min-height: 9px;
+      width: 100%;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .ty-tile-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .ty-tile-icon {
+      font-size: clamp(13px, 2.3vw, 22px);
+      line-height: 1;
+    }
+
+    .ty-tile-name {
+      font-size: clamp(7px, 1.05vw, 10px);
+      font-weight: 800;
+      margin-top: 2px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .ty-tile-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(7px, 0.95vw, 9.5px);
+      font-weight: 700;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+      width: 100%;
+      text-align: center;
+      padding: 1px 0;
+    }
+
+    /* Owner indicator strip at bottom of owned property */
+    .ty-owner-bar {
+      height: 5px;
+      width: 100%;
+    }
+
+    /* Token Container inside each tile */
+    .ty-tokens {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      pointer-events: none;
+      padding: 2px;
+      z-index: 8;
+    }
+
+    .ty-token {
+      width: clamp(16px, 2.5vw, 24px);
+      height: clamp(16px, 2.5vw, 24px);
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(10px, 1.4vw, 14px);
+      animation: tokenBounce 0.35s ease;
+    }
+
+    @keyframes tokenBounce {
+      0% { transform: scale(0.5) translateY(-8px); }
+      70% { transform: scale(1.18) translateY(0); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes diceShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.12); }
+      50% { transform: rotate(14deg) scale(1.15); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+    }
+
+    .dice-rolling {
+      animation: diceShake 0.45s ease-in-out;
+    }
+
+    /* Compact responsive adjustments for small mobile viewports */
+    @media (max-width: 520px) {
+      #tycoon-center {
+        padding: 6px;
+        gap: 3px;
+      }
+      .tycoon-mascot {
+        width: 66px !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-100 dark:bg-slate-950 text-brandNavy dark:text-slate-100 transition-colors duration-200">
   <div class="stripe-bar" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       COMMAND HUB STICKY HEADER & NAVIGATION
+       ======================================================================== -->
   <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+      <a href="#top" onclick="showToast('Command Hub Active • LaGrange, GA')" class="flex items-center gap-2.5 text-left group">
         <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
           1VT
         </div>
         <div>
           <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
-            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+            Eric James "JJ" <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
           </span>
           <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
             SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
@@ -53,7 +264,7 @@
 
       <div class="flex items-center gap-2">
         <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
-          🌙 Dark Mode
+          ☀️ Light Mode
         </button>
         <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
           <span id="calLockIcon">🔒</span>
@@ -65,65 +276,133 @@
     <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
         <div class="flex items-center gap-1.5">
-          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+          <a href="#hub" onclick="navPreview('Command Hub')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a>
+          <a href="#bio" onclick="navPreview('1VetTech & Bio')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech &amp; Bio</a>
+          <a href="#tycoon-hero" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🎲 Topology Tycoon</a>
+          <a href="#ejpt" onclick="navPreview('eJPT v2 Hub')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a>
+          <a href="#spanish" onclick="navPreview('¡HolaMundo!')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a>
+          <a href="#defender" onclick="navPreview('Defender Hunter')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a>
+          <a href="#delivery" onclick="navPreview('2 Boses Delivery')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a>
+          <a href="#ads" onclick="drawDeckCard('ads')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
         </div>
-        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+        <button type="button" onclick="openPrivateDrawer()" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0 cursor-pointer">
           ADMIN
-        </a>
+        </button>
       </div>
     </nav>
   </header>
 
+  <!-- Global Toast Notification -->
   <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span class="w-2 h-2 rounded-full bg-brandEmerald animate-ping"></span>
     <span id="globalToastMsg">Ready</span>
   </div>
+
+  <!-- ========================================================================
+       MAIN GAME SECTION: TOPOLOGY TYCOON
+       ======================================================================== -->
   <section class="flex-1 bg-gradient-to-b from-[#13386e] via-[#0b1e3f] to-[#06122a] text-white py-6 px-3">
     <div class="max-w-4xl mx-auto space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#0d5c46] to-[#0a3a5c] border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-xl">
+      <!-- Hero Banner -->
+      <div id="tycoon-hero" class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#0d5c46] to-[#0a3a5c] border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-xl">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🤠</span>
           <span class="text-3xl">🐿️</span>
           <div>
-            <span class="text-[11px] uppercase tracking-wider text-emerald-200 block">1VetTech Edition</span>
-            <strong class="text-amber-300 text-base sm:text-lg font-display">ERIC C. JAMES ("JJ") — Topology Tycoon</strong>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-200 block">1VetTech Edition • Interactive Subnet Monopoly</span>
+            <strong class="text-amber-300 text-base sm:text-lg font-display">JJ — Topology Tycoon</strong>
           </div>
         </div>
-        <button type="button" onclick="resetTycoonGame(true)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/25 cursor-pointer">
-          🔄 New Game (2–4 Players)
-        </button>
-      </div>
-
-      <div id="ty-players" class="flex flex-wrap justify-center gap-2"></div>
-
-      <div id="tycoon-board">
-        <div id="tycoon-center">
-          <img src="assets/tycoon-mascot.png" alt="1VetTech network squirrel mascot" class="w-28 sm:w-40 h-auto rounded-xl shadow-md" />
-          <h2 class="font-display text-lg sm:text-2xl text-[#0b4a2f] leading-tight">1VETTECH<br>TOPOLOGY TYCOON</h2>
-          <div class="flex gap-3 text-3xl sm:text-5xl">
-            <span id="ty-d1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white shadow flex items-center justify-center text-red-600">⚀</span>
-            <span id="ty-d2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white shadow flex items-center justify-center text-blue-600">⚀</span>
-          </div>
-          <button type="button" id="ty-roll" class="px-6 py-2.5 rounded-xl bg-[#0b6b45] hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
-            🎲 Roll Dice
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 text-xs font-bold border border-amber-300/40 cursor-pointer">
+            📘 Field Manual
           </button>
-          <div class="flex gap-2 text-[10px] sm:text-xs font-bold text-white">
-            <span class="px-2.5 py-1 rounded bg-[#3a7bd5] shadow">🃏 SYS-USE DECK</span>
-            <span class="px-2.5 py-1 rounded bg-[#0d5c46] shadow">📢 1VETTECH ADS</span>
-          </div>
-          <div id="ty-status" class="text-xs sm:text-sm font-bold text-brandNavy"></div>
-          <div id="ty-log" class="text-[11px] text-slate-700 max-h-20 overflow-hidden leading-snug"></div>
+          <button type="button" onclick="openNewGameModal()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/25 cursor-pointer">
+            🔄 New Game (2–4 Players)
+          </button>
         </div>
       </div>
 
+      <!-- Active Player Telemetry Cards -->
+      <div id="ty-players" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+      <!-- 24-Tile Interactive Board -->
+      <div id="tycoon-board" aria-label="Topology Tycoon Game Board">
+        <div id="tycoon-center">
+          <!-- Custom Inline SVG 1VetTech Tactical Network Squirrel Mascot -->
+          <div class="tycoon-mascot w-24 sm:w-32 h-auto rounded-xl shadow-md bg-gradient-to-br from-brandNavy to-emerald-900 p-1.5 border-2 border-amber-400">
+            <svg viewBox="0 0 180 120" class="w-full h-auto block" role="img" aria-label="1VetTech network squirrel mascot">
+              <!-- Circuit Grid Backdrop -->
+              <rect width="180" height="120" rx="10" fill="#07142e"/>
+              <path d="M10 25 H55 L68 38 H170 M15 95 H70 L85 80 H165 M30 10 V50 L45 65 V110" stroke="#10b981" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+              <circle cx="68" cy="38" r="3" fill="#10b981"/>
+              <circle cx="85" cy="80" r="3" fill="#38bdf8"/>
+              <!-- Bushy Squirrel Tail -->
+              <path d="M58 92 C24 92, 18 44, 48 34 C66 28, 76 46, 65 62 C78 58, 82 78, 66 92 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M46 78 C32 74, 30 52, 48 46" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- Squirrel Body & Tactical Vest -->
+              <ellipse cx="92" cy="78" rx="22" ry="25" fill="#d97706"/>
+              <path d="M74 66 H110 L113 94 H71 Z" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+              <text x="92" y="83" text-anchor="middle" fill="#fef08a" font-family="monospace" font-weight="bold" font-size="9">1VT-OPS</text>
+              <!-- Squirrel Head -->
+              <circle cx="96" cy="44" r="18" fill="#d97706"/>
+              <ellipse cx="86" cy="27" rx="5" ry="8" fill="#b45309"/>
+              <ellipse cx="106" cy="27" rx="5" ry="8" fill="#b45309"/>
+              <!-- Cowboy / Campaign Hat -->
+              <ellipse cx="96" cy="29" rx="26" ry="5" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+              <path d="M81 29 Q96 12 111 29 Z" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+              <!-- Tactical Cyber Visor & Smile -->
+              <rect x="84" y="38" width="26" height="8" rx="3" fill="#0ea5e9" fill-opacity="0.85" stroke="#e0f2fe" stroke-width="1.2"/>
+              <circle cx="91" cy="42" r="1.5" fill="#ffffff"/>
+              <circle cx="103" cy="42" r="1.5" fill="#ffffff"/>
+              <path d="M92 52 Q97 56 102 52" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- RJ45 Ethernet Cable in Paw -->
+              <path d="M112 76 Q135 72 146 54" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <rect x="141" y="42" width="14" height="14" rx="2" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+              <line x1="145" y1="44" x2="145" y2="49" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="148" y1="44" x2="148" y2="49" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="151" y1="44" x2="151" y2="49" stroke="#0f172a" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <h2 class="font-display text-sm sm:text-xl text-[#0b4a2f] leading-tight">1VETTECH<br>TOPOLOGY TYCOON</h2>
+
+          <!-- Interactive 2D Dice -->
+          <div class="flex gap-3 text-2xl sm:text-4xl">
+            <span id="ty-d1" class="w-10 h-10 sm:w-13 sm:h-13 rounded-xl bg-white shadow border border-slate-300 flex items-center justify-center text-red-600 font-bold">⚀</span>
+            <span id="ty-d2" class="w-10 h-10 sm:w-13 sm:h-13 rounded-xl bg-white shadow border border-slate-300 flex items-center justify-center text-blue-600 font-bold">⚀</span>
+          </div>
+
+          <!-- Primary Action Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="ty-roll" onclick="handleRollDice()" class="px-5 py-2 rounded-xl bg-[#0b6b45] hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer">
+              🎲 Roll Dice
+            </button>
+            <button type="button" id="ty-upgrade-btn" onclick="openUpgradeManager()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition cursor-pointer">
+              ⬆️ Upgrade Node
+            </button>
+          </div>
+
+          <!-- Interactive Card Decks -->
+          <div class="flex gap-2 text-[9px] sm:text-xs font-bold text-white">
+            <button type="button" onclick="inspectDeckInfo('sys')" class="px-2.5 py-1 rounded bg-[#3a7bd5] hover:bg-blue-600 shadow cursor-pointer">🃏 SYS-USE DECK</button>
+            <button type="button" onclick="inspectDeckInfo('ads')" class="px-2.5 py-1 rounded bg-[#0d5c46] hover:bg-emerald-800 shadow cursor-pointer">📢 1VETTECH ADS</button>
+          </div>
+
+          <div id="ty-status" class="text-[11px] sm:text-xs font-extrabold text-brandNavy px-2"></div>
+          <div id="ty-log" class="text-[10px] sm:text-[11px] text-slate-700 max-h-16 overflow-y-auto leading-snug px-2 w-full"></div>
+        </div>
+      </div>
+
+      <!-- Network+ & Security+ Field Intel Cards -->
       <div class="bg-slate-900/85 border border-cyan-500/30 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+        <div class="ty-quick-tip p-3 rounded-xl bg-slate-950/80 border border-slate-800">
           <div class="font-mono font-bold text-cyan-300">UDP PORT 67 • DHCP SERVER &amp; STARVATION</div>
           <p class="text-slate-300 mt-1 leading-relaxed">
             Clients broadcast <code class="text-emerald-300">DHCPDISCOVER</code> to UDP port 67. Mitigate DHCP starvation and rogue servers with <strong>DHCP Snooping</strong> and <strong>Port Security</strong>.
           </p>
         </div>
-        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+        <div class="ty-quick-tip p-3 rounded-xl bg-slate-950/80 border border-slate-800">
           <div class="font-mono font-bold text-amber-300">NETWORK SEGMENTATION &amp; VLAN ISOLATION</div>
           <p class="text-slate-300 mt-1 leading-relaxed">
             Isolating traffic across VLANs, subnets, and DMZs shrinks broadcast domains and limits lateral movement.
@@ -132,10 +411,15 @@
       </div>
     </div>
 
-    <div id="ty-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs items-center justify-center p-4">
+    <!-- Game Event / Property Purchase / Card Modal -->
+    <div id="ty-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs items-center justify-center p-4">
       <div id="ty-modal-box" class="bg-white text-brandNavy rounded-2xl p-6 max-w-md w-full border-t-8 border-brandCrimson shadow-2xl space-y-3"></div>
     </div>
   </section>
+
+  <!-- ========================================================================
+       PRIVATE OPS & MISSION CALENDAR SLIDE-OVER DRAWER
+       ======================================================================== -->
   <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
       <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
@@ -152,31 +436,786 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       COMMAND HUB FOOTER
+       ======================================================================== -->
   <div class="stripe-bar mt-auto" aria-hidden="true"></div>
   <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
     <div class="max-w-7xl mx-auto px-4 space-y-2.5">
-      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
+      <p class="font-display text-white text-sm">★ JJ • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
       <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
-        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
+        <a href="#hub" onclick="navPreview('Command Hub')" class="text-cyan-300 hover:underline">Command Hub</a>
         <span class="text-slate-600">•</span>
-        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
+        <a href="#bio" onclick="navPreview('1VetTech & Bio')" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
         <span class="text-slate-600">•</span>
-        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
+        <a href="#tycoon-hero" class="text-cyan-300 hover:underline">Topology Tycoon</a>
         <span class="text-slate-600">•</span>
-        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
+        <a href="#ejpt" onclick="navPreview('eJPT v2 Hub')" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
         <span class="text-slate-600">•</span>
-        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
+        <a href="#spanish" onclick="navPreview('¡HolaMundo!')" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
         <span class="text-slate-600">•</span>
-        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
+        <a href="#defender" onclick="navPreview('Defender Hunter')" class="text-cyan-300 hover:underline">Defender Hunter</a>
         <span class="text-slate-600">•</span>
-        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
+        <a href="#delivery" onclick="navPreview('2 Boses Delivery')" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
         <span class="text-slate-600">•</span>
-        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
+        <a href="#ads" onclick="drawDeckCard('ads')" class="text-cyan-300 hover:underline">Ads</a>
       </div>
       <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
     </div>
   </footer>
-  <script src="assets/site.js"></script>
-  <script src="assets/tycoon.js"></script>
+
+  <!-- ========================================================================
+       EMBEDDED SITE.JS + TOPOLOGY TYCOON ENGINE (SELF-CONTAINED)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. GLOBAL THEME, TOASTS & PRIVATE OPS DRAWER (REPLACES assets/site.js)
+       ------------------------------------------------------------------------ */
+    let opsUnlocked = false;
+    const OPS_PIN = '1776';
+    let missionEvents = [
+      { id: 1, date: '2026-12-14', title: 'Zero-Trust VLAN Audit • LaGrange Clinic', tag: 'Client Ops' },
+      { id: 2, date: '2026-12-18', title: 'eJPT v2 Lab: Pivoting & Metasploit', tag: 'Training' },
+      { id: 3, date: '2026-12-22', title: '1VetTech Fiber Failover Cutover', tag: 'Infrastructure' }
+    ];
+
+    function toggleGlobalTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      showToast(isDark ? 'Tactical Dark Mode enabled' : 'Daylight Mode enabled');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('globalToast');
+      const txt = document.getElementById('globalToastMsg');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function navPreview(sectionName) {
+      showToast(`Standalone Mode: ${sectionName} module linked to Command Hub`);
+    }
+
+    function openPrivateDrawer() {
+      const backdrop = document.getElementById('privateDrawerBackdrop');
+      backdrop.classList.remove('hidden');
+      renderPrivateDrawer();
+    }
+
+    function closePrivateDrawer() {
+      document.getElementById('privateDrawerBackdrop').classList.add('hidden');
+    }
+
+    function renderPrivateDrawer() {
+      const body = document.getElementById('privateDrawerBody');
+      const headerIcon = document.getElementById('drawerHeaderIcon');
+      const btnIcon = document.getElementById('calLockIcon');
+
+      if (!opsUnlocked) {
+        headerIcon.textContent = '🔒';
+        btnIcon.textContent = '🔒';
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <h3 class="font-bold text-sm">Authentication Required</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Enter your 4-digit Tactical Command PIN to unlock local operations schedule and deployment notes. (Demo PIN: <code class="font-mono font-bold text-brandCrimson dark:text-rose-400">1776</code>)
+              </p>
+              <div class="mt-3 flex gap-2">
+                <input id="opsPinInput" type="password" maxlength="6" placeholder="Enter PIN (1776)"
+                  onkeydown="if(event.key==='Enter') verifyOpsPin()"
+                  class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue" />
+                <button type="button" onclick="verifyOpsPin()" class="px-4 py-2 rounded-xl bg-brandBlue hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+                  Unlock
+                </button>
+              </div>
+              <p id="opsPinErr" class="text-xs text-rose-500 font-semibold mt-2 hidden">Invalid PIN. Hint: 1776</p>
+            </div>
+          </div>
+        `;
+      } else {
+        headerIcon.textContent = '🔓';
+        btnIcon.textContent = '🔓';
+        const listHtml = missionEvents.map(ev => `
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-brandBlue dark:text-cyan-400">${ev.date} • ${ev.tag}</span>
+              <p class="text-xs font-semibold mt-0.5">${ev.title}</p>
+            </div>
+            <button type="button" onclick="removeMissionEvent(${ev.id})" class="text-xs text-rose-500 hover:underline font-bold cursor-pointer">Done</button>
+          </div>
+        `).join('');
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">● Session Unlocked</span>
+              <button type="button" onclick="lockOpsSession()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold cursor-pointer">🔒 Lock</button>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brandNavy text-white space-y-2">
+              <div class="text-xs font-bold text-amber-300">+ Schedule Field Operation</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="newOpDate" type="date" value="2026-12-28" class="px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-xs text-white" />
+                <input id="newOpTag" type="text" placeholder="Tag (e.g. Zero-Trust)" value="Zero-Trust" class="px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-xs text-white" />
+              </div>
+              <div class="flex gap-2">
+                <input id="newOpTitle" type="text" placeholder="Mission description..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-xs text-white" />
+                <button type="button" onclick="addMissionEvent()" class="px-3 py-1.5 rounded-lg bg-brandEmerald text-brandNavy font-extrabold text-xs cursor-pointer">Add</button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Upcoming 1VetTech Operations</h4>
+              ${listHtml || '<p class="text-xs text-slate-400">All missions completed.</p>'}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function verifyOpsPin() {
+      const val = (document.getElementById('opsPinInput')?.value || '').trim();
+      if (val === OPS_PIN) {
+        opsUnlocked = true;
+        renderPrivateDrawer();
+        showToast('Private Ops & Mission Calendar unlocked');
+      } else {
+        document.getElementById('opsPinErr')?.classList.remove('hidden');
+      }
+    }
+
+    function lockOpsSession() {
+      opsUnlocked = false;
+      renderPrivateDrawer();
+      showToast('Private Ops locked');
+    }
+
+    function addMissionEvent() {
+      const title = (document.getElementById('newOpTitle')?.value || '').trim();
+      const date = document.getElementById('newOpDate')?.value || '2026-12-30';
+      const tag = (document.getElementById('newOpTag')?.value || 'Ops').trim();
+      if (!title) return;
+      missionEvents.push({ id: Date.now(), date, title, tag });
+      renderPrivateDrawer();
+      showToast('Mission added to calendar');
+    }
+
+    function removeMissionEvent(id) {
+      missionEvents = missionEvents.filter(e => e.id !== id);
+      renderPrivateDrawer();
+    }
+
+    /* ------------------------------------------------------------------------
+       2. TOPOLOGY TYCOON ENGINE (24-TILE PERIMETER BOARD, 2-4 PLAYERS)
+       ------------------------------------------------------------------------ */
+    // Perimeter coordinates around a 7x7 grid (clockwise starting bottom-right)
+    const PERIMETER_COORDS = [
+      // Bottom row: right (7,7) to left (7,1) -> indices 0..6
+      { r: 7, c: 7 }, { r: 7, c: 6 }, { r: 7, c: 5 }, { r: 7, c: 4 }, { r: 7, c: 3 }, { r: 7, c: 2 }, { r: 7, c: 1 },
+      // Left column: (6,1) up to (1,1) -> indices 7..12
+      { r: 6, c: 1 }, { r: 5, c: 1 }, { r: 4, c: 1 }, { r: 3, c: 1 }, { r: 2, c: 1 }, { r: 1, c: 1 },
+      // Top row: (1,2) across to (1,7) -> indices 13..18
+      { r: 1, c: 2 }, { r: 1, c: 3 }, { r: 1, c: 4 }, { r: 1, c: 5 }, { r: 1, c: 6 }, { r: 1, c: 7 },
+      // Right column: (2,7) down to (6,7) -> indices 19..23
+      { r: 2, c: 7 }, { r: 3, c: 7 }, { r: 4, c: 7 }, { r: 5, c: 7 }, { r: 6, c: 7 }
+    ];
+
+    const BOARD_TILES = [
+      { id: 0, type: 'go', name: 'DHCP DISCOVER', icon: '🚀', sub: 'Collect $200', color: '#059669' },
+      { id: 1, type: 'prop', group: 'Access Layer', name: 'VLAN 10 Guest', icon: '📶', price: 60, rent: 12, color: '#78350f', tip: 'Isolates untrusted BYOD endpoints from internal servers.' },
+      { id: 2, type: 'sys', name: 'SYS-USE DECK', icon: '🃏', sub: 'Draw Card', color: '#2563eb' },
+      { id: 3, type: 'prop', group: 'Access Layer', name: 'VLAN 20 Voice', icon: '☎️', price: 80, rent: 16, color: '#78350f', tip: 'Prioritizes VoIP RTP packets with QoS DSCP EF.' },
+      { id: 4, type: 'tax', name: 'DDoS Mitigation', icon: '🛡️', amount: 100, sub: 'Pay $100', color: '#dc2626' },
+      { id: 5, type: 'utility', name: 'Fiber Trunk 10G', icon: '🔌', price: 150, rent: 30, color: '#0f172a', tip: 'Single-mode OS2 fiber backbone linking MDF to IDFs.' },
+
+      { id: 6, type: 'jail', name: 'FIREWALL JAIL', icon: '🧱', sub: 'ACL Block / Visit', color: '#d97706' },
+      { id: 7, type: 'prop', group: 'Core Routing', name: 'OSPF Area 0', icon: '🧭', price: 120, rent: 24, color: '#0284c7', tip: 'Link-state routing backbone running Dijkstra SPF.' },
+      { id: 8, type: 'ads', name: '1VETTECH ADS', icon: '📢', sub: 'Draw Promo', color: '#047857' },
+      { id: 9, type: 'prop', group: 'Core Routing', name: 'BGP Edge Peer', icon: '🌐', price: 140, rent: 28, color: '#0284c7', tip: 'Autonomous System path-vector routing over TCP 179.' },
+      { id: 10, type: 'prop', group: 'Core Routing', name: 'IPv6 Dual-Stack', icon: '🔢', price: 160, rent: 32, color: '#0284c7', tip: '128-bit addressing eliminating legacy NAT bottlenecks.' },
+      { id: 11, type: 'utility', name: 'Starlink Failover', icon: '🛰️', price: 150, rent: 30, color: '#0f172a', tip: 'Low-earth-orbit SD-WAN backup WAN circuit.' },
+
+      { id: 12, type: 'parking', name: 'NOC COFFEE LAB', icon: '☕', sub: 'Free Uptime Pool', color: '#10b981' },
+      { id: 13, type: 'prop', group: 'SecOps & SIEM', name: 'Splunk SIEM', icon: '📊', price: 180, rent: 36, color: '#9333ea', tip: 'Correlates syslog, NetFlow, and firewall telemetry in real time.' },
+      { id: 14, type: 'sys', name: 'SYS-USE DECK', icon: '🃏', sub: 'Draw Card', color: '#2563eb' },
+      { id: 15, type: 'prop', group: 'SecOps & SIEM', name: 'IDS / IPS Sensor', icon: '🚨', price: 200, rent: 40, color: '#9333ea', tip: 'Inline signature & anomaly inspection dropping exploits.' },
+      { id: 16, type: 'prop', group: 'SecOps & SIEM', name: 'PKI Root CA', icon: '🔐', price: 220, rent: 44, color: '#9333ea', tip: 'Issues X.509 certificates for mutual TLS (mTLS).' },
+      { id: 17, type: 'utility', name: 'AWS Direct Connect', icon: '☁️', price: 180, rent: 35, color: '#0f172a', tip: 'Dedicated private hybrid-cloud MPLS/Ethernet circuit.' },
+
+      { id: 18, type: 'gotojail', name: 'DHCP STARVATION', icon: '☣️', sub: 'Go To Firewall!', color: '#b91c1c' },
+      { id: 19, type: 'prop', group: 'Zero-Trust Core', name: 'DMZ Bastion Host', icon: '🏰', price: 260, rent: 52, color: '#e11d48', tip: 'Hardened jump server gating access to internal subnets.' },
+      { id: 20, type: 'ads', name: '1VETTECH ADS', icon: '📢', sub: 'Draw Promo', color: '#047857' },
+      { id: 21, type: 'prop', group: 'Zero-Trust Core', name: 'NGFW Palo Alto', icon: '🔥', price: 300, rent: 60, color: '#e11d48', tip: 'Layer-7 App-ID deep packet inspection & threat prevention.' },
+      { id: 22, type: 'tax', name: 'Zero-Day Patching', icon: '🩹', amount: 120, sub: 'Pay $120', color: '#dc2626' },
+      { id: 23, type: 'prop', group: 'Zero-Trust Core', name: '1VetTech SOC HQ', icon: '⭐', price: 360, rent: 75, color: '#e11d48', tip: '24/7 Veteran-led Zero-Trust Command & Threat Hunting HQ.' }
+    ];
+
+    const SYS_USE_CARDS = [
+      { title: 'DHCP Snooping Enabled!', text: 'Blocked a rogue DHCP server on port Gi0/12. Collect $125 bounty.', cash: 125 },
+      { title: 'Spanning-Tree Loop!', text: 'BPDU Guard tripped after someone plugged a switch into itself. Pay $75 remediation.', cash: -75 },
+      { title: 'BGP Route Leak Fixed!', text: 'Your RPKI validation saved regional traffic. Collect $150 bonus.', cash: 150 },
+      { title: 'Expired TLS Certificate!', text: 'Emergency renewal across load balancers. Pay $90.', cash: -90 },
+      { title: 'Advance to DHCP DISCOVER!', text: 'Jump straight to Start and collect $200!', moveTo: 0, cash: 200 },
+      { title: 'Lateral Movement Blocked!', text: 'Micro-segmentation stopped ransomware cold. Collect $100.', cash: 100 }
+    ];
+
+    const VETTECH_ADS_CARDS = [
+      { title: '1VetTech Fiber Upgrade Contract', text: 'LaGrange enterprise client signed a 10Gbps Zero-Trust overhaul! Collect $175.', cash: 175 },
+      { title: 'CompTIA Network+ Bootcamp Bonus', text: 'You mentored 4 veterans through subnetting & CIDR labs. Collect $120.', cash: 120 },
+      { title: '2 Boses Delivery Logistics Tech', text: 'Deployed ruggedized LTE tablets & MDM profiles for fleet drivers. Collect $140.', cash: 140 },
+      { title: 'Community Cyber Clinic', text: 'Sponsored free phishing & MFA workshops for local seniors. Pay $50 for coffee & handouts.', cash: -50 }
+    ];
+
+    const PLAYER_PRESETS = [
+      { name: 'JJ (SFC Ret.)', icon: '🤠', color: '#dc2626' },
+      { name: 'Cyber Squirrel', icon: '🐿️', color: '#2563eb' },
+      { name: 'Packet Fox', icon: '🦊', color: '#059669' },
+      { name: 'NetOps Wolf', icon: '🐺', color: '#d97706' }
+    ];
+
+    const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+    let gameState = {
+      players: [],
+      turn: 0,
+      freeParkingPool: 200,
+      ownership: {}, // tileId -> { ownerIdx, level (1..3) }
+      isRolling: false,
+      gameOver: false
+    };
+
+    function initGame(playerCount = 2) {
+      gameState.players = [];
+      for (let i = 0; i < playerCount; i++) {
+        gameState.players.push({
+          id: i,
+          name: PLAYER_PRESETS[i].name,
+          icon: PLAYER_PRESETS[i].icon,
+          color: PLAYER_PRESETS[i].color,
+          cash: 1200,
+          pos: 0,
+          jailed: false,
+          bankrupt: false
+        });
+      }
+      gameState.turn = 0;
+      gameState.freeParkingPool = 200;
+      gameState.ownership = {};
+      gameState.isRolling = false;
+      gameState.gameOver = false;
+
+      buildBoardDOM();
+      renderPlayersBar();
+      renderTokens();
+      updateStatus(`Turn: ${currentPlayer().icon} ${currentPlayer().name} — Roll to deploy!`);
+      logEvent(`New ${playerCount}-player Topology Tycoon session initialized ($1,200 each).`);
+      document.getElementById('ty-roll').disabled = false;
+    }
+
+    function currentPlayer() {
+      return gameState.players[gameState.turn];
+    }
+
+    function buildBoardDOM() {
+      const board = document.getElementById('tycoon-board');
+      // Remove existing tiles while keeping #tycoon-center
+      board.querySelectorAll('.ty-tile').forEach(el => el.remove());
+
+      BOARD_TILES.forEach((tile, idx) => {
+        const coord = PERIMETER_COORDS[idx];
+        const isCorner = (idx % 6 === 0);
+        const div = document.createElement('div');
+        div.className = `ty-tile ${isCorner ? 'corner' : ''}`;
+        div.style.gridRow = coord.r;
+        div.style.gridColumn = coord.c;
+        div.dataset.tileId = tile.id;
+        div.onclick = () => inspectTile(tile.id);
+
+        const ownerData = gameState.ownership[tile.id];
+        const ownerColor = ownerData ? gameState.players[ownerData.ownerIdx].color : 'transparent';
+        const stars = ownerData && ownerData.level > 1 ? '★'.repeat(ownerData.level - 1) : '';
+
+        div.innerHTML = `
+          <div class="ty-color-band" style="background:${tile.color}">${stars}</div>
+          <div class="ty-tile-body">
+            <span class="ty-tile-icon">${tile.icon}</span>
+            <span class="ty-tile-name">${tile.name}</span>
+          </div>
+          <div class="ty-tile-price">${tile.price ? '$' + tile.price : (tile.sub || '')}</div>
+          <div class="ty-owner-bar" id="owner-bar-${tile.id}" style="background:${ownerColor}"></div>
+          <div class="ty-tokens" id="tokens-${tile.id}"></div>
+        `;
+        board.appendChild(div);
+      });
+    }
+
+    function refreshTileOwnershipUI() {
+      BOARD_TILES.forEach(tile => {
+        const bar = document.getElementById(`owner-bar-${tile.id}`);
+        const tileEl = document.querySelector(`.ty-tile[data-tile-id="${tile.id}"]`);
+        if (!bar || !tileEl) return;
+        const ownerData = gameState.ownership[tile.id];
+        if (ownerData) {
+          bar.style.background = gameState.players[ownerData.ownerIdx].color;
+          const band = tileEl.querySelector('.ty-color-band');
+          if (band) band.textContent = ownerData.level > 1 ? '▲'.repeat(ownerData.level - 1) : '';
+        } else {
+          bar.style.background = 'transparent';
+        }
+      });
+    }
+
+    function renderPlayersBar() {
+      const container = document.getElementById('ty-players');
+      container.innerHTML = gameState.players.map((p, idx) => {
+        const isActive = idx === gameState.turn && !p.bankrupt;
+        const ownedCount = Object.values(gameState.ownership).filter(o => o.ownerIdx === idx).length;
+        return `
+          <div class="px-3 py-2 rounded-xl border-2 transition ${isActive ? 'bg-white text-brandNavy border-amber-400 shadow-lg scale-[1.02]' : 'bg-slate-900/80 text-white border-white/15 opacity-85'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-xs truncate">${p.icon} ${p.name}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
+            </div>
+            <div class="flex items-center justify-between mt-1 font-mono text-xs">
+              <span class="font-extrabold ${p.cash < 150 ? 'text-rose-500' : 'text-emerald-500'}">$${p.cash}</span>
+              <span class="text-[10px] opacity-75">${p.bankrupt ? 'OFFLINE' : (p.jailed ? '🧱 BLOCKED' : `${ownedCount} Nodes`)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTokens() {
+      BOARD_TILES.forEach(t => {
+        const box = document.getElementById(`tokens-${t.id}`);
+        if (box) box.innerHTML = '';
+      });
+      gameState.players.forEach(p => {
+        if (p.bankrupt) return;
+        const box = document.getElementById(`tokens-${p.pos}`);
+        if (!box) return;
+        const tok = document.createElement('div');
+        tok.className = 'ty-token';
+        tok.style.backgroundColor = p.color;
+        tok.textContent = p.icon;
+        tok.title = `${p.name} ($${p.cash})`;
+        box.appendChild(tok);
+      });
+    }
+
+    function updateStatus(text) {
+      document.getElementById('ty-status').textContent = text;
+    }
+
+    function logEvent(text) {
+      const log = document.getElementById('ty-log');
+      const line = document.createElement('div');
+      line.textContent = `• ${text}`;
+      log.prepend(line);
+    }
+
+    function handleRollDice() {
+      if (gameState.isRolling || gameState.gameOver) return;
+      const p = currentPlayer();
+      if (p.bankrupt) {
+        nextTurn();
+        return;
+      }
+
+      gameState.isRolling = true;
+      const rollBtn = document.getElementById('ty-roll');
+      rollBtn.disabled = true;
+
+      const d1El = document.getElementById('ty-d1');
+      const d2El = document.getElementById('ty-d2');
+      d1El.classList.add('dice-rolling');
+      d2El.classList.add('dice-rolling');
+
+      // Handle Firewall Quarantine (Jail)
+      if (p.jailed) {
+        setTimeout(() => {
+          d1El.classList.remove('dice-rolling');
+          d2El.classList.remove('dice-rolling');
+          const d1 = Math.floor(Math.random() * 6) + 1;
+          const d2 = Math.floor(Math.random() * 6) + 1;
+          d1El.textContent = DICE_FACES[d1 - 1];
+          d2El.textContent = DICE_FACES[d2 - 1];
+          p.jailed = false;
+          p.cash -= 50;
+          logEvent(`${p.name} paid $50 ACL override fee to exit Firewall Jail.`);
+          checkBankruptcy(p);
+          renderPlayersBar();
+          gameState.isRolling = false;
+          rollBtn.disabled = false;
+          nextTurn();
+        }, 450);
+        return;
+      }
+
+      setTimeout(() => {
+        d1El.classList.remove('dice-rolling');
+        d2El.classList.remove('dice-rolling');
+        const d1 = Math.floor(Math.random() * 6) + 1;
+        const d2 = Math.floor(Math.random() * 6) + 1;
+        d1El.textContent = DICE_FACES[d1 - 1];
+        d2El.textContent = DICE_FACES[d2 - 1];
+        const steps = d1 + d2;
+
+        stepPlayer(p, steps);
+      }, 450);
+    }
+
+    function stepPlayer(player, stepsRemaining) {
+      if (stepsRemaining <= 0) {
+        gameState.isRolling = false;
+        resolveTileLanding(player);
+        return;
+      }
+      player.pos = (player.pos + 1) % BOARD_TILES.length;
+      if (player.pos === 0) {
+        player.cash += 200;
+        logEvent(`${player.name} passed DHCP DISCOVER (+$200 lease renewal)!`);
+        renderPlayersBar();
+      }
+      renderTokens();
+      setTimeout(() => stepPlayer(player, stepsRemaining - 1), 135);
+    }
+
+    function resolveTileLanding(player) {
+      const tile = BOARD_TILES[player.pos];
+      updateStatus(`${player.icon} ${player.name} landed on ${tile.name}`);
+
+      if (tile.type === 'go') {
+        logEvent(`${player.name} refreshed IP lease on DHCP DISCOVER.`);
+        finishTurnStep();
+      } else if (tile.type === 'prop' || tile.type === 'utility') {
+        const ownerData = gameState.ownership[tile.id];
+        if (!ownerData) {
+          // Unowned: offer purchase
+          if (player.cash >= tile.price) {
+            showModal(`
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded text-xs font-bold text-white" style="background:${tile.color}">${tile.group || 'Backbone'}</span>
+                <span class="font-mono font-bold text-emerald-700">Price: $${tile.price}</span>
+              </div>
+              <h3 class="font-display text-xl mt-2">${tile.icon} ${tile.name}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${tile.tip}</p>
+              <div class="p-3 rounded-xl bg-slate-100 text-xs font-mono flex justify-between">
+                <span>Base Bandwidth Rent: <strong>$${tile.rent}</strong></span>
+                <span>Your Budget: <strong>$${player.cash}</strong></span>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <button type="button" onclick="buyCurrentTile(${tile.id})" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">
+                  ✅ Deploy Node ($${tile.price})
+                </button>
+                <button type="button" onclick="closeModalAndAdvance()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+                  Skip
+                </button>
+              </div>
+            `);
+          } else {
+            logEvent(`${player.name} lacks funds ($${tile.price}) to deploy ${tile.name}.`);
+            finishTurnStep();
+          }
+        } else if (ownerData.ownerIdx === player.id) {
+          // Owned by self -> offer upgrade if level < 3
+          const upgradeCost = Math.round(tile.price * 0.6);
+          if (ownerData.level < 3 && player.cash >= upgradeCost) {
+            showModal(`
+              <span class="px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-white">NODE UPGRADE AVAILABLE</span>
+              <h3 class="font-display text-xl mt-2">${tile.icon} ${tile.name} (Tier ${ownerData.level})</h3>
+              <p class="text-xs text-slate-600">Upgrade redundancy & throughput to Tier ${ownerData.level + 1} to double bandwidth rent!</p>
+              <div class="flex gap-2 pt-2">
+                <button type="button" onclick="upgradeTile(${tile.id})" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs cursor-pointer">
+                  ⬆️ Upgrade ($${upgradeCost})
+                </button>
+                <button type="button" onclick="closeModalAndAdvance()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">
+                  Hold
+                </button>
+              </div>
+            `);
+          } else {
+            logEvent(`${player.name} inspected owned node ${tile.name}.`);
+            finishTurnStep();
+          }
+        } else {
+          // Owned by opponent -> pay bandwidth rent
+          const owner = gameState.players[ownerData.ownerIdx];
+          const due = tile.rent * ownerData.level;
+          player.cash -= due;
+          owner.cash += due;
+          logEvent(`${player.name} paid $${due} transit fee to ${owner.name} on ${tile.name}!`);
+          checkBankruptcy(player);
+          renderPlayersBar();
+          finishTurnStep();
+        }
+      } else if (tile.type === 'tax') {
+        player.cash -= tile.amount;
+        gameState.freeParkingPool += tile.amount;
+        logEvent(`${player.name} paid $${tile.amount} for ${tile.name} (added to NOC Uptime Pool).`);
+        checkBankruptcy(player);
+        renderPlayersBar();
+        finishTurnStep();
+      } else if (tile.type === 'parking') {
+        const jackpot = gameState.freeParkingPool;
+        player.cash += jackpot;
+        gameState.freeParkingPool = 100;
+        logEvent(`${player.name} claimed $${jackpot} from the NOC Coffee Lab Uptime Pool!`);
+        renderPlayersBar();
+        finishTurnStep();
+      } else if (tile.type === 'gotojail') {
+        player.pos = 6; // Firewall Jail
+        player.jailed = true;
+        renderTokens();
+        renderPlayersBar();
+        logEvent(`☣️ ${player.name} triggered DHCP Starvation and was quarantined in Firewall Jail!`);
+        showModal(`
+          <span class="px-2.5 py-1 rounded text-xs font-bold bg-rose-600 text-white">SECURITY INCIDENT • PORT QUARANTINED</span>
+          <h3 class="font-display text-xl mt-2">☣️ DHCP Starvation Attack!</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Rogue MAC flooding exhausted the DHCP scope! Switch port security placed <strong>${player.name}</strong> into <strong>Firewall Jail</strong>. Next turn costs $50 ACL override.
+          </p>
+          <button type="button" onclick="closeModalAndAdvance()" class="w-full py-2.5 rounded-xl bg-brandNavy text-white font-bold text-xs cursor-pointer">
+            Acknowledge Incident
+          </button>
+        `);
+      } else if (tile.type === 'jail') {
+        logEvent(`${player.name} is just inspecting firewall logs (Just Visiting).`);
+        finishTurnStep();
+      } else if (tile.type === 'sys' || tile.type === 'ads') {
+        drawDeckCard(tile.type, true);
+      }
+    }
+
+    function drawDeckCard(deckType, advanceAfter = false) {
+      const p = currentPlayer();
+      const pool = deckType === 'sys' ? SYS_USE_CARDS : VETTECH_ADS_CARDS;
+      const card = pool[Math.floor(Math.random() * pool.length)];
+      const badgeColor = deckType === 'sys' ? 'bg-blue-600' : 'bg-emerald-700';
+      const label = deckType === 'sys' ? '🃏 SYS-USE SECURITY CARD' : '📢 1VETTECH PROMO CARD';
+
+      if (card.cash) {
+        p.cash += card.cash;
+        if (card.cash < 0) gameState.freeParkingPool += Math.abs(card.cash);
+      }
+      if (typeof card.moveTo === 'number') {
+        p.pos = card.moveTo;
+        renderTokens();
+      }
+
+      logEvent(`${p.name} drew "${card.title}" (${card.cash >= 0 ? '+$' + card.cash : '-$' + Math.abs(card.cash)}).`);
+      checkBankruptcy(p);
+      renderPlayersBar();
+
+      showModal(`
+        <span class="px-2.5 py-1 rounded text-xs font-bold text-white ${badgeColor}">${label}</span>
+        <h3 class="font-display text-xl mt-2">${card.title}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${card.text}</p>
+        <button type="button" onclick="${advanceAfter ? 'closeModalAndAdvance()' : 'closeModal()'}" class="w-full py-2.5 rounded-xl bg-brandNavy text-white font-bold text-xs cursor-pointer">
+          Continue
+        </button>
+      `);
+    }
+
+    function buyCurrentTile(tileId) {
+      const p = currentPlayer();
+      const tile = BOARD_TILES[tileId];
+      if (p.cash >= tile.price && !gameState.ownership[tileId]) {
+        p.cash -= tile.price;
+        gameState.ownership[tileId] = { ownerIdx: p.id, level: 1 };
+        refreshTileOwnershipUI();
+        renderPlayersBar();
+        logEvent(`${p.name} deployed ${tile.name} for $${tile.price}!`);
+      }
+      closeModalAndAdvance();
+    }
+
+    function upgradeTile(tileId) {
+      const p = currentPlayer();
+      const tile = BOARD_TILES[tileId];
+      const own = gameState.ownership[tileId];
+      const cost = Math.round(tile.price * 0.6);
+      if (own && own.ownerIdx === p.id && own.level < 3 && p.cash >= cost) {
+        p.cash -= cost;
+        own.level += 1;
+        refreshTileOwnershipUI();
+        renderPlayersBar();
+        logEvent(`${p.name} upgraded ${tile.name} to Tier ${own.level}!`);
+      }
+      closeModalAndAdvance();
+    }
+
+    function openUpgradeManager() {
+      const p = currentPlayer();
+      const myTiles = BOARD_TILES.filter(t => gameState.ownership[t.id]?.ownerIdx === p.id);
+      if (!myTiles.length) {
+        showToast(`${p.name} doesn't own any network nodes yet!`);
+        return;
+      }
+      const rows = myTiles.map(t => {
+        const own = gameState.ownership[t.id];
+        const cost = Math.round(t.price * 0.6);
+        const canUp = own.level < 3 && p.cash >= cost;
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-100 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold">${t.icon} ${t.name} (Tier ${own.level}/3)</div>
+              <div class="text-[11px] text-slate-500">Current Rent: $${t.rent * own.level}</div>
+            </div>
+            ${own.level >= 3
+              ? '<span class="text-emerald-700 font-bold">MAXED</span>'
+              : `<button type="button" ${canUp ? '' : 'disabled'} onclick="upgradeFromManager(${t.id})" class="px-3 py-1.5 rounded-lg bg-amber-600 disabled:opacity-40 text-white font-bold cursor-pointer">+$${cost}</button>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      showModal(`
+        <h3 class="font-display text-lg">⬆️ ${p.icon} ${p.name} — Node Upgrades</h3>
+        <p class="text-xs text-slate-500">Available Budget: <strong>$${p.cash}</strong></p>
+        <div class="space-y-2 max-h-60 overflow-y-auto">${rows}</div>
+        <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl bg-brandNavy text-white font-bold text-xs cursor-pointer">Done</button>
+      `);
+    }
+
+    function upgradeFromManager(tileId) {
+      const p = currentPlayer();
+      const tile = BOARD_TILES[tileId];
+      const own = gameState.ownership[tileId];
+      const cost = Math.round(tile.price * 0.6);
+      if (own && own.ownerIdx === p.id && own.level < 3 && p.cash >= cost) {
+        p.cash -= cost;
+        own.level += 1;
+        refreshTileOwnershipUI();
+        renderPlayersBar();
+        logEvent(`${p.name} upgraded ${tile.name} to Tier ${own.level}!`);
+        openUpgradeManager();
+      }
+    }
+
+    function checkBankruptcy(player) {
+      if (player.cash < 0) {
+        player.bankrupt = true;
+        player.cash = 0;
+        // Release player's nodes back to unowned pool
+        Object.keys(gameState.ownership).forEach(k => {
+          if (gameState.ownership[k].ownerIdx === player.id) {
+            delete gameState.ownership[k];
+          }
+        });
+        refreshTileOwnershipUI();
+        renderTokens();
+        logEvent(`💥 ${player.name} went offline (bankrupt)! Nodes released.`);
+      }
+    }
+
+    function finishTurnStep() {
+      const alive = gameState.players.filter(p => !p.bankrupt);
+      if (alive.length <= 1) {
+        gameState.gameOver = true;
+        const winner = alive[0];
+        document.getElementById('ty-roll').disabled = true;
+        updateStatus(`🏆 VICTORY: ${winner.icon} ${winner.name} controls the Topology!`);
+        showModal(`
+          <span class="px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-white">MISSION ACCOMPLISHED</span>
+          <h3 class="font-display text-2xl mt-2">🏆 ${winner.icon} ${winner.name} Wins!</h3>
+          <p class="text-xs text-slate-600">Dominated the 1VetTech enterprise network with <strong>$${winner.cash}</strong> remaining!</p>
+          <button type="button" onclick="closeModal(); openNewGameModal();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs cursor-pointer">
+            🔄 Play Again
+          </button>
+        `);
+        return;
+      }
+      nextTurn();
+    }
+
+    function nextTurn() {
+      let guard = 0;
+      do {
+        gameState.turn = (gameState.turn + 1) % gameState.players.length;
+        guard++;
+      } while (gameState.players[gameState.turn].bankrupt && guard < 10);
+
+      renderPlayersBar();
+      document.getElementById('ty-roll').disabled = false;
+      updateStatus(`Turn: ${currentPlayer().icon} ${currentPlayer().name}`);
+    }
+
+    function inspectTile(tileId) {
+      const tile = BOARD_TILES[tileId];
+      const own = gameState.ownership[tileId];
+      const ownerText = own ? `${gameState.players[own.ownerIdx].name} (Tier ${own.level})` : 'Unclaimed Infrastructure';
+      showModal(`
+        <span class="px-2.5 py-1 rounded text-xs font-bold text-white" style="background:${tile.color}">${tile.group || 'Network Event'}</span>
+        <h3 class="font-display text-xl mt-2">${tile.icon} ${tile.name}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${tile.tip || tile.sub}</p>
+        ${tile.price ? `<div class="p-2.5 rounded-xl bg-slate-100 text-xs font-mono">Status: <strong>${ownerText}</strong> • Deploy: $${tile.price} • Rent: $${tile.rent}</div>` : ''}
+        <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl bg-brandNavy text-white font-bold text-xs cursor-pointer">Close</button>
+      `);
+    }
+
+    function inspectDeckInfo(deckType) {
+      drawDeckCard(deckType, false);
+    }
+
+    function openNewGameModal() {
+      showModal(`
+        <h3 class="font-display text-xl">🎲 Start New Topology Tycoon</h3>
+        <p class="text-xs text-slate-600">Select the number of network architects competing for Zero-Trust dominance:</p>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="initGame(2); closeModal();" class="py-3 rounded-xl bg-brandBlue hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">2 Players</button>
+          <button type="button" onclick="initGame(3); closeModal();" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">3 Players</button>
+          <button type="button" onclick="initGame(4); closeModal();" class="py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs cursor-pointer">4 Players</button>
+        </div>
+        <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">Cancel</button>
+      `);
+    }
+
+    function openRulesModal() {
+      showModal(`
+        <h3 class="font-display text-xl">📘 Topology Tycoon Field Manual</h3>
+        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+          <li><strong>Deploy Nodes:</strong> Land on unowned VLANs, Routers, SIEMs, or Firewalls to deploy infrastructure.</li>
+          <li><strong>Collect Transit Rent:</strong> Opponents landing on your nodes pay bandwidth fees. Upgrade nodes up to <strong>Tier 3</strong> for 3x rent!</li>
+          <li><strong>DHCP DISCOVER:</strong> Pass Start to collect <strong>$200</strong> in lease renewals.</li>
+          <li><strong>Firewall Jail:</strong> Landing on <em>DHCP Starvation</em> quarantines your port until you pay a $50 ACL override.</li>
+          <li><strong>Click Any Tile:</strong> Inspect real CompTIA Network+ &amp; Security+ architecture notes anytime!</li>
+        </ul>
+        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-brandNavy text-white font-bold text-xs cursor-pointer">Back to Board</button>
+      `);
+    }
+
+    function showModal(innerHtml) {
+      const modal = document.getElementById('ty-modal');
+      const box = document.getElementById('ty-modal-box');
+      box.innerHTML = innerHtml;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('ty-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalAndAdvance() {
+      closeModal();
+      finishTurnStep();
+    }
+
+    // Boot Topology Tycoon on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      initGame(2);
+    });
+  </script>
 </body>
 </html>
