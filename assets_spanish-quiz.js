@@ -259,13 +259,183 @@ window.ES_QUIZ_BANK = {
         audioEs: '¿Puede ayudarme?'
       }
     ]
+  },
+
+  daily: {
+    title: 'Everyday Spanish',
+    grammar: [
+      {
+        title: 'Use puede for a polite request',
+        explanation: 'Puede means "can you" when speaking politely to one person. Add an infinitive verb such as hablar, repetir, or escribir.',
+        example: '¿Puede hablar más despacio, por favor?'
+      },
+      {
+        title: 'Put no before the verb to make it negative',
+        explanation: 'In Spanish, no goes directly before the conjugated verb.',
+        example: 'Entiendo.  •  No entiendo.'
+      }
+    ],
+    phrases: [
+      { es: 'Estoy aprendiendo español.', en: 'I am learning Spanish.', note: 'A friendly way to explain your level' },
+      { es: 'No hablo mucho español.', en: 'I do not speak much Spanish.', note: 'Use this to set expectations' },
+      { es: '¿Puede hablar más despacio, por favor?', en: 'Can you speak more slowly, please?', note: 'Polite request using puede' },
+      { es: '¿Puede repetirlo, por favor?', en: 'Can you repeat it, please?', note: 'Ask someone to repeat what they said' },
+      { es: 'Necesito ayuda.', en: 'I need help.', note: 'Necesito means "I need"' },
+      { es: '¿Puede escribirlo, por favor?', en: 'Can you write it down, please?', note: 'Useful when listening is difficult' },
+      { es: 'Tengo una pregunta.', en: 'I have a question.', note: 'Tengo means "I have"' },
+      { es: 'No lo sé.', en: 'I do not know.', note: 'A common everyday response' }
+    ],
+    quiz: [
+      {
+        q: 'How do you say "I am learning Spanish"?',
+        options: ['Estoy aprendiendo español', 'Soy aprendiendo español', 'Tengo español', 'Me llamo español'],
+        answer: 0,
+        explain: '"Estoy aprendiendo" means "I am learning." Use estar + a verb ending in -ando/-iendo for an action in progress.',
+        audioEs: 'Estoy aprendiendo español'
+      },
+      {
+        q: 'How can you politely ask someone to speak more slowly?',
+        options: ['¿Puede hablar más despacio?', '¿Dónde está?', 'Tengo una pregunta', 'No lo sé'],
+        answer: 0,
+        explain: '"¿Puede hablar más despacio?" is a polite request. Despacio means "slowly."',
+        audioEs: '¿Puede hablar más despacio, por favor?'
+      },
+      {
+        q: 'What does "No hablo mucho español" mean?',
+        options: ['I speak Spanish very well', 'I do not speak much Spanish', 'I am learning English', 'I do not understand you'],
+        answer: 1,
+        explain: 'Put no before hablo to make the sentence negative.',
+        audioEs: 'No hablo mucho español'
+      },
+      {
+        q: 'How do you ask someone to repeat what they said?',
+        options: ['¿Puede repetirlo, por favor?', '¿Cómo te llamas?', 'Estoy aprendiendo', 'Está cerca'],
+        answer: 0,
+        explain: '"¿Puede repetirlo, por favor?" politely asks someone to repeat it.',
+        audioEs: '¿Puede repetirlo, por favor?'
+      },
+      {
+        q: 'How do you say "I need help"?',
+        options: ['Tengo una pregunta', 'Necesito ayuda', 'No lo sé', 'Hablo despacio'],
+        answer: 1,
+        explain: 'Necesito means "I need"; ayuda means "help."',
+        audioEs: 'Necesito ayuda'
+      },
+      {
+        q: 'What does "¿Puede escribirlo?" ask someone to do?',
+        options: ['Speak louder', 'Write it down', 'Repeat it', 'Wait here'],
+        answer: 1,
+        explain: 'Escribir means "to write." Escribirlo means "to write it."',
+        audioEs: '¿Puede escribirlo, por favor?'
+      },
+      {
+        q: 'How do you say "I have a question"?',
+        options: ['Tengo una pregunta', 'Estoy una pregunta', 'Soy una pregunta', 'Necesito español'],
+        answer: 0,
+        explain: 'Tengo is the "I have" form of tener.',
+        audioEs: 'Tengo una pregunta'
+      },
+      {
+        q: 'Which phrase means "I do not know"?',
+        options: ['No lo sé', 'No entiendo', 'No hablo', 'No gracias'],
+        answer: 0,
+        explain: '"No lo sé" means "I do not know." "No entiendo" means "I do not understand."',
+        audioEs: 'No lo sé'
+      }
+    ]
+  },
+
+  food: {
+    title: 'Food & Ordering',
+    grammar: [
+      {
+        title: 'Order politely with quisiera',
+        explanation: 'Quisiera means "I would like." It is a polite way to order food or drinks.',
+        example: 'Quisiera un vaso de agua, por favor.'
+      },
+      {
+        title: 'Use con and sin for ingredients',
+        explanation: 'Con means "with" and sin means "without." Use them to customize an order.',
+        example: 'Con leche, por favor.  •  Sin cebolla, por favor.'
+      }
+    ],
+    phrases: [
+      { es: 'Una mesa para dos, por favor.', en: 'A table for two, please.', note: 'Use para + number to say how many people' },
+      { es: '¿Me puede traer el menú, por favor?', en: 'Could you bring me the menu, please?', note: 'A polite request to a server' },
+      { es: 'Quisiera un vaso de agua, por favor.', en: 'I would like a glass of water, please.', note: 'Quisiera is a polite way to order' },
+      { es: '¿Qué recomienda?', en: 'What do you recommend?', note: 'Polite way to ask for a recommendation' },
+      { es: 'Sin cebolla, por favor.', en: 'Without onion, please.', note: 'Sin means "without"' },
+      { es: 'La cuenta, por favor.', en: 'The check, please.', note: 'In some regions, people say el ticket or la factura' },
+      { es: 'Para llevar, por favor.', en: 'To go, please.', note: 'Useful for takeout; local wording can vary' },
+      { es: 'Está delicioso.', en: 'It is delicious.', note: 'Use deliciosa with a feminine noun' }
+    ],
+    quiz: [
+      {
+        q: 'What is a polite way to say "I would like a glass of water"?',
+        options: ['Quisiera un vaso de agua', 'Tengo un vaso de agua', 'Estoy agua', 'Me llamo agua'],
+        answer: 0,
+        explain: 'Quisiera is a polite way to say "I would like."',
+        audioEs: 'Quisiera un vaso de agua, por favor'
+      },
+      {
+        q: 'How do you ask for a table for two?',
+        options: ['Una mesa para dos, por favor', 'Dos cuentas, por favor', 'Una mesa está aquí', '¿Dónde está la mesa?'],
+        answer: 0,
+        explain: 'Una mesa para dos means "a table for two."',
+        audioEs: 'Una mesa para dos, por favor'
+      },
+      {
+        q: 'How can you politely ask the server to bring the menu?',
+        options: ['¿Me puede traer el menú?', '¿Puede hablar más despacio?', '¿Cuánto cuesta?', 'No lo sé'],
+        answer: 0,
+        explain: '"¿Me puede traer...?" is a polite way to ask someone to bring something.',
+        audioEs: '¿Me puede traer el menú, por favor?'
+      },
+      {
+        q: 'What does "¿Qué recomienda?" mean?',
+        options: ['What do you recommend?', 'Where is the restaurant?', 'Can I pay?', 'What time is it?'],
+        answer: 0,
+        explain: 'Recomienda means "you recommend" in this polite question.',
+        audioEs: '¿Qué recomienda?'
+      },
+      {
+        q: 'Which word means "without"?',
+        options: ['Con', 'Sin', 'Para', 'Mesa'],
+        answer: 1,
+        explain: 'Sin means "without"; con means "with."',
+        audioEs: 'Sin cebolla, por favor'
+      },
+      {
+        q: 'How do you ask for the check?',
+        options: ['La cuenta, por favor', 'El menú, por favor', 'Una mesa, por favor', 'La comida, por favor'],
+        answer: 0,
+        explain: 'La cuenta, por favor is a common way to ask for the check.',
+        audioEs: 'La cuenta, por favor'
+      },
+      {
+        q: 'What does "Para llevar" mean when ordering?',
+        options: ['For here', 'To go', 'For two people', 'Without onions'],
+        answer: 1,
+        explain: 'Para llevar means "to go" or "for takeout."',
+        audioEs: 'Para llevar, por favor'
+      },
+      {
+        q: 'How do you say "It is delicious" about a masculine noun?',
+        options: ['Está delicioso', 'Está deliciosa', 'Es del agua', 'Tiene delicioso'],
+        answer: 0,
+        explain: 'Delicioso agrees with a masculine noun. Use deliciosa with a feminine noun.',
+        audioEs: 'Está delicioso'
+      }
+    ]
   }
 };
 
 const quizBankState = {
   greetings: { index: 0, score: 0, answered: false, picked: null, done: false },
   names: { index: 0, score: 0, answered: false, picked: null, done: false },
-  directions: { index: 0, score: 0, answered: false, picked: null, done: false }
+  directions: { index: 0, score: 0, answered: false, picked: null, done: false },
+  daily: { index: 0, score: 0, answered: false, picked: null, done: false },
+  food: { index: 0, score: 0, answered: false, picked: null, done: false }
 };
 
 window.resetQuizBankState = function resetQuizBankState() {

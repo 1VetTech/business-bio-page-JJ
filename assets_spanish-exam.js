@@ -98,13 +98,77 @@ window.ES_EXAM_SCENARIOS = {
         coaching: 'Saying "a la izquierda" or "a la derecha" directly answers a two-choice direction prompt.'
       }
     ]
+  },
+
+  daily: {
+    scenarioTitle: 'Everyday Conversation Practice',
+    goal: 'Explain that you are learning Spanish, ask someone to slow down, and request help.',
+    turns: [
+      {
+        speakerPrompt: '¡Hola! ¿Está aprendiendo español?',
+        speakerEn: 'Hello! Are you learning Spanish?',
+        hintEs: 'Try "Sí, estoy aprendiendo español" or "Un poco".',
+        requiredAny: ['estoy aprendiendo', 'un poco', 'si'],
+        sampleReply: 'Sí, estoy aprendiendo español.',
+        coaching: 'Estoy aprendiendo means "I am learning." Adding sí makes the reply sound natural.'
+      },
+      {
+        speakerPrompt: '¿Quiere que hable más despacio?',
+        speakerEn: 'Would you like me to speak more slowly?',
+        hintEs: 'Answer politely with "Sí, por favor" or "No, gracias".',
+        requiredAny: ['si', 'por favor', 'no gracias'],
+        sampleReply: 'Sí, por favor. Hable más despacio.',
+        coaching: 'Por favor makes the request polite. Más despacio means "more slowly."'
+      },
+      {
+        speakerPrompt: '¿Necesita ayuda con algo?',
+        speakerEn: 'Do you need help with anything?',
+        hintEs: 'Use "Necesito ayuda" or politely say "No, gracias".',
+        requiredAny: ['necesito ayuda', 'no gracias'],
+        sampleReply: 'Sí, necesito ayuda, por favor.',
+        coaching: 'Necesito ayuda means "I need help." The checker looks for that key phrase, not perfect grammar.'
+      }
+    ]
+  },
+
+  food: {
+    scenarioTitle: 'Restaurant Conversation Practice',
+    goal: 'Order a drink politely, request a change, and ask for the check.',
+    turns: [
+      {
+        speakerPrompt: 'Buenas tardes. ¿Qué desea pedir?',
+        speakerEn: 'Good afternoon. What would you like to order?',
+        hintEs: 'Start an order with "Quisiera..." or "Quiero...".',
+        requiredAny: ['quisiera', 'quiero'],
+        sampleReply: 'Quisiera un vaso de agua, por favor.',
+        coaching: 'Quisiera is a polite way to say "I would like."'
+      },
+      {
+        speakerPrompt: '¿Lo quiere con cebolla o sin cebolla?',
+        speakerEn: 'Would you like it with or without onion?',
+        hintEs: 'Choose "con cebolla" or "sin cebolla".',
+        requiredAny: ['con cebolla', 'sin cebolla'],
+        sampleReply: 'Sin cebolla, por favor.',
+        coaching: 'Con means "with"; sin means "without."'
+      },
+      {
+        speakerPrompt: '¿Desea algo más?',
+        speakerEn: 'Would you like anything else?',
+        hintEs: 'You can say "No, gracias" and ask for "la cuenta".',
+        requiredAny: ['la cuenta', 'no gracias'],
+        sampleReply: 'No, gracias. La cuenta, por favor.',
+        coaching: 'La cuenta, por favor is a common way to ask for the check.'
+      }
+    ]
   }
 };
 
 const examProgress = {
   greetings: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
   names: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
-  directions: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
+  directions: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
+  daily: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
+  food: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
 };
 
 function escapeHtml(value) {
