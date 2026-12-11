@@ -1,15 +1,22 @@
 // ============================================================================
 // assets/spanish-exam.js
 // Holds the 2-month conversational exam & guided dialogue simulator.
+// Each module now has 20 turns.
 // HOW TO ADD NEW CONVERSATION TURNS:
-//   Add objects { speakerPrompt, speakerEn, hintEs, requiredAny: [...], sampleReply, coaching }
-//   to any module's `turns` array in `window.ES_EXAM_SCENARIOS`.
+//   Add T(speakerPrompt, speakerEn, hintEs, requiredAny, sampleReply, coaching)
+//   (or a plain object with the same six fields) to any module's `turns`
+//   array in `window.ES_EXAM_SCENARIOS`.
+// NOTE: speakerPrompt and sampleReply are placed inside onclick="..." attributes,
+//   so do not use double quotes inside them (use « » or single quotes).
 // ============================================================================
+
+const T = (speakerPrompt, speakerEn, hintEs, requiredAny, sampleReply, coaching) =>
+  ({ speakerPrompt, speakerEn, hintEs, requiredAny, sampleReply, coaching });
 
 window.ES_EXAM_SCENARIOS = {
   greetings: {
     scenarioTitle: '2-Month Exam Drill 1: Morning Greeting & Courtesy',
-    goal: 'Greet someone politely, respond to "How are you?", ask for a moment, and transition smoothly into a conversation or farewell.',
+    goal: 'Greet someone politely, respond to "How are you?", and ask for a moment.',
     turns: [
       {
         speakerPrompt: '¡Buenos días! ¿Cómo estás hoy?',
@@ -35,28 +42,97 @@ window.ES_EXAM_SCENARIOS = {
         sampleReply: '¡Mucho gusto! De nada.',
         coaching: 'Closing with "Mucho gusto" or "De nada" wraps up polite introductions cleanly.'
       },
-      {
-        speakerPrompt: '¿Cómo te va con tu práctica de español esta semana?',
-        speakerEn: 'How is your Spanish practice going this week?',
-        hintEs: 'Answer with "bien", "poco a poco" (little by little), or "estoy practicando".',
-        requiredAny: ['bien', 'poco a poco', 'practicando', 'mejor', 'regular'],
-        sampleReply: 'Va bien, poco a poco. Estoy practicando todos los días.',
-        coaching: '"Poco a poco" is a great way to show steady progress without pressure.'
-      },
-      {
-        speakerPrompt: 'Tengo que irme ahora. ¡Que tengas un buen día!',
-        speakerEn: 'I have to go now. Have a good day!',
-        hintEs: 'Respond with a farewell like "Igualmente", "Adiós", or "Hasta luego".',
-        requiredAny: ['igualmente', 'adios', 'adiós', 'hasta luego', 'nos vemos', 'buen dia', 'buen día'],
-        sampleReply: '¡Igualmente! Hasta luego.',
-        coaching: '"Igualmente" mirrors the other person\'s good wish cleanly before saying goodbye.'
-      }
+      T('¡Buenas tardes! ¿Qué tal?', "Good afternoon! How's it going?",
+        'Greet back with "Buenas tardes" and say how you are.',
+        ['buenas tardes', 'que tal', 'muy bien', 'todo bien', 'bien'],
+        '¡Buenas tardes! Todo bien, gracias.',
+        'Use "Buenas tardes" from noon until early evening.'),
+      T('Buenas noches. ¿Cómo está usted?', 'Good evening. How are you? (formal)',
+        'Use "usted" to answer a formal question: "Estoy bien, gracias. ¿Y usted?"',
+        ['buenas noches', 'estoy', 'usted', 'bien'],
+        'Buenas noches. Estoy bien, gracias. ¿Y usted?',
+        'Use "usted" with elders, strangers, and in professional settings.'),
+      T('Lo siento, hablo muy rápido. ¿Me entiende?', 'Sorry, I speak very fast. Do you understand me?',
+        'Say you understand a little, or ask for «más despacio».',
+        ['despacio', 'entiendo', 'un poco', 'repetir', 'repita'],
+        'Entiendo un poco. Más despacio, por favor.',
+        '«Más despacio, por favor» is the most useful survival phrase for a learner.'),
+      T('¡Hasta luego! ¿Nos vemos mañana?', 'See you later! Shall we meet tomorrow?',
+        'Confirm with «Nos vemos mañana» or «Hasta mañana».',
+        ['nos vemos', 'hasta manana', 'manana', 'claro', 'hasta luego'],
+        'Sí, nos vemos mañana. ¡Hasta luego!',
+        '«Nos vemos» literally means «we see each other» and is a friendly goodbye.'),
+      T('Disculpa, te pisé el pie. Lo siento mucho.', 'Excuse me, I stepped on your foot. I am very sorry.',
+        'Tell them it is fine: «No pasa nada» or «Está bien».',
+        ['no pasa nada', 'esta bien', 'no hay problema', 'tranquilo', 'tranquila', 'perdon'],
+        'No pasa nada. Está bien.',
+        '«No pasa nada» means «it is nothing» and is the standard reply to an apology.'),
+      T('¡Gracias por venir! ¿Quieres un café?', 'Thanks for coming! Do you want a coffee?',
+        'Accept politely: «Sí, por favor» or decline with «No, gracias».',
+        ['por favor', 'quiero', 'gracias', 'claro', 'cafe'],
+        'Sí, por favor. Un café, gracias.',
+        'Pair «por favor» with «gracias» to sound polite and warm.'),
+      T('Hace buen tiempo hoy, ¿verdad?', "Nice weather today, isn't it?",
+        'Agree using «hace»: «Hace calor», «Hace sol», «Hace buen tiempo».',
+        ['hace', 'calor', 'frio', 'sol', 'buen tiempo', 'verdad', 'claro'],
+        'Sí, hace buen tiempo y mucho sol.',
+        'Weather uses «hacer»: hace calor, hace frío, hace sol.'),
+      T('¿Qué hora es, por favor?', 'What time is it, please?',
+        'Use «Son las...» (or «Es la una...») and a number.',
+        ['son las', 'es la', 'mediodia', 'medianoche'],
+        'Son las tres de la tarde.',
+        'Use «Es la una» for one o\'clock, «Son las...» for every other hour.'),
+      T('Te presento a mi amigo Carlos.', 'Let me introduce you to my friend Carlos.',
+        'Greet him with «Mucho gusto» or «Encantado».',
+        ['mucho gusto', 'encantado', 'encantada', 'un placer', 'hola'],
+        'Mucho gusto, Carlos. Encantado.',
+        'A man says «encantado», a woman says «encantada».'),
+      T('Igualmente. ¿Cómo está tu familia?', 'Likewise. How is your family?',
+        'Say your family is well: «Mi familia está bien».',
+        ['bien', 'familia', 'todos', 'gracias', 'estan'],
+        'Mi familia está bien, gracias.',
+        'Asking about family is a warm, common courtesy in Spanish-speaking cultures.'),
+      T('Con permiso, necesito pasar.', 'Excuse me, I need to get by.',
+        'Invite them to pass: «Adelante» or «Pase, por favor».',
+        ['adelante', 'pase', 'claro', 'por favor', 'con permiso'],
+        'Claro, adelante. Pase, por favor.',
+        '«Con permiso» asks to pass; «Adelante» means «go ahead».'),
+      T('¡Feliz cumpleaños! Hoy es mi cumpleaños.', "Happy birthday! Today is my birthday. (Wish them a happy birthday back.)",
+        'Wish them well: «¡Feliz cumpleaños!» or «¡Felicidades!».',
+        ['feliz cumpleanos', 'felicidades', 'felicitaciones', 'enhorabuena'],
+        '¡Feliz cumpleaños! ¡Felicidades!',
+        '«Felicidades» works for birthdays, weddings, and any good news.'),
+      T('Estoy un poco cansado hoy. ¿Y tú?', 'I am a little tired today. And you?',
+        'Say how you feel: «Estoy más o menos» or «Estoy bien».',
+        ['cansado', 'cansada', 'bien', 'mas o menos', 'regular', 'y tu'],
+        'Estoy más o menos. ¿Y tú?',
+        '«Más o menos» and «regular» mean so-so.'),
+      T('Gracias por la invitación. Fue muy amable de tu parte.', 'Thanks for the invitation. That was very kind of you.',
+        'Reply with «De nada» or «Con gusto».',
+        ['de nada', 'con gusto', 'un placer', 'no hay de que'],
+        'De nada. Fue un placer.',
+        '«Con gusto» (with pleasure) is a warm alternative to «de nada».'),
+      T('¿Cómo se dice «thank you» en español?', 'How do you say «thank you» in Spanish?',
+        'Answer with the Spanish word.',
+        ['gracias'],
+        'Se dice «gracias».',
+        '«Gracias» is the key word; add «muchas» for «thank you very much».'),
+      T('Tengo que irme ahora. Fue un placer hablar contigo.', 'I have to go now. It was a pleasure talking to you.',
+        'Say goodbye: «Igualmente», «Hasta pronto», or «Cuídate».',
+        ['igualmente', 'un placer', 'hasta luego', 'hasta pronto', 'adios', 'nos vemos', 'cuidate'],
+        'Igualmente. ¡Cuídate y hasta pronto!',
+        '«Igualmente» means «likewise» and answers many polite phrases.'),
+      T('¡Que tengas un buen día!', 'Have a good day!',
+        'Return the wish: «Igualmente» or «Tú también».',
+        ['igualmente', 'tambien', 'gracias', 'usted tambien', 'tu tambien'],
+        '¡Gracias! Igualmente, que tengas un buen día.',
+        'Use «usted también» when speaking formally.')
     ]
   },
 
   names: {
     scenarioTitle: '2-Month Exam Drill 2: Introductions & Origin',
-    goal: 'Give your name using "Me llamo" or "Mi nombre es", state where you are from, share what you do, and keep the chat going.',
+    goal: 'Give your name using "Me llamo" or "Mi nombre es", state where you are from, and ask the other person.',
     turns: [
       {
         speakerPrompt: '¡Hola! ¿Cómo te llamas?',
@@ -82,28 +158,97 @@ window.ES_EXAM_SCENARIOS = {
         sampleReply: 'Mi nombre es Eric, y me dicen JJ.',
         coaching: 'Practicing both "Me llamo" and "Mi nombre es" prepares you for casual and formal chats.'
       },
-      {
-        speakerPrompt: '¿Vives aquí en la ciudad o vienes de otra parte?',
-        speakerEn: 'Do you live here in the city or come from somewhere else?',
-        hintEs: 'Use "Vivo en..." or "Vengo de...".',
-        requiredAny: ['vivo en', 'vengo de', 'aqui', 'aquí', 'georgia'],
-        sampleReply: 'Vivo en Georgia, cerca de aquí.',
-        coaching: '"Vivo en..." lets you state your current home even if you grew up elsewhere.'
-      },
-      {
-        speakerPrompt: '¿A qué te dedicas o qué estudias?',
-        speakerEn: 'What do you do for work or what do you study?',
-        hintEs: 'Try "Trabajo en...", "Soy...", or "Estudio...".',
-        requiredAny: ['trabajo', 'soy', 'estudio', 'tecnologia', 'tecnología', 'seguridad', 'redes'],
-        sampleReply: 'Trabajo en tecnología y redes, y también estudio.',
-        coaching: 'In Spanish, professions and roles after "soy" usually do not take an article like "un" or "una".'
-      }
+      T('¿Cuántos años tienes?', 'How old are you?',
+        'Use «Tengo ... años».',
+        ['tengo', 'anos'],
+        'Tengo cuarenta y ocho años.',
+        'Spanish uses «tener» (to have) for age: «Tengo 48 años».'),
+      T('¿Dónde vives ahora?', 'Where do you live now?',
+        'Use «Vivo en + place».',
+        ['vivo en', 'vivo', 'lagrange', 'georgia'],
+        'Vivo en LaGrange, Georgia.',
+        '«Vivo en» + city is the pattern for where you live.'),
+      T('¿A qué te dedicas?', 'What do you do for a living?',
+        'Use «Soy...» or «Estudio...».',
+        ['soy', 'estudio', 'trabajo', 'estudiante', 'militar', 'retirado'],
+        'Soy estudiante de ciberseguridad y militar retirado.',
+        'No article is needed with professions: «Soy estudiante», not «Soy un estudiante».'),
+      T('¿Dónde estudias?', 'Where do you study?',
+        'Use «Estudio en la universidad...».',
+        ['estudio', 'universidad', 'columbus'],
+        'Estudio en la Universidad Estatal de Columbus.',
+        '«Estudio en» + school names the place where you study.'),
+      T('¿Qué estudias?', 'What do you study?',
+        'Name your field: «Estudio ciberseguridad».',
+        ['ciberseguridad', 'estudio', 'informatica', 'computacion'],
+        'Estudio ciberseguridad.',
+        '«Ciberseguridad» is the Spanish word for cybersecurity.'),
+      T('¿Tienes familia?', 'Do you have a family?',
+        'Say who is in your family: «Tengo una hija».',
+        ['tengo', 'esposa', 'hija', 'hijo', 'familia', 'casado'],
+        'Sí, tengo una hija.',
+        '«Tengo» + family member is the basic pattern.'),
+      T('¿Tienes hermanos?', 'Do you have brothers or sisters?',
+        'Answer with «Tengo hermanos» or «Soy hijo único».',
+        ['tengo', 'hermano', 'hermana', 'hijo unico'],
+        'Sí, tengo hermanos.',
+        '«Hermanos» can mean brothers, or brothers and sisters together.'),
+      T('¿Qué idiomas hablas?', 'What languages do you speak?',
+        'Use «Hablo inglés» and mention Spanish.',
+        ['hablo', 'ingles', 'espanol'],
+        'Hablo inglés y estoy aprendiendo español.',
+        'Languages are not capitalized in Spanish.'),
+      T('¿Cómo se escribe tu apellido?', 'How do you spell your last name?',
+        'Say «Se escribe...» and spell it with Spanish letter names.',
+        ['se escribe', 'james', 'jota', 'j-a-m-e-s'],
+        'Se escribe J-A-M-E-S.',
+        'The Spanish letter J is «jota» and E is «e».'),
+      T('¿Eres militar?', 'Are you in the military?',
+        'Say you are retired from the army: «Soy militar retirado».',
+        ['soy', 'militar', 'ejercito', 'retirado', 'sargento'],
+        'Soy militar retirado del Ejército de Estados Unidos.',
+        '«Ejército» is army; «retirado» means retired.'),
+      T('¿Cuántos años estuviste en el ejército?', 'How many years were you in the army?',
+        'Use «Estuve ... años».',
+        ['veintidos', '22', 'anos', 'estuve'],
+        'Estuve veintidós años en el ejército.',
+        '«Estuve» is the past tense of «estar» for a completed period.'),
+      T('¿Qué te gusta hacer en tu tiempo libre?', 'What do you like to do in your free time?',
+        'Use «Me gusta...» plus an activity.',
+        ['me gusta', 'pescar', 'leer', 'programar', 'tiempo libre'],
+        'Me gusta pescar y programar.',
+        '«Me gusta» + infinitive expresses hobbies.'),
+      T('¿Eres de una ciudad grande o pequeña?', 'Are you from a big city or a small one?',
+        'Choose «grande» or «pequeña».',
+        ['ciudad', 'pequena', 'grande', 'pueblo'],
+        'Soy de una ciudad pequeña en Georgia.',
+        'Adjectives agree with the noun: «ciudad pequeña» (feminine).'),
+      T('¿Por qué estás aprendiendo español?', 'Why are you learning Spanish?',
+        'Start with «Porque...».',
+        ['porque', 'quiero', 'trabajo', 'comunicar', 'aprender'],
+        'Porque quiero comunicarme con más personas.',
+        '«Por qué» (two words) asks why; «porque» (one word) answers.'),
+      T('¿Cuál es tu correo electrónico?', 'What is your email address?',
+        'Say «arroba» for @ and «punto» for dot.',
+        ['arroba', 'correo', 'punto', 'gmail'],
+        'Mi correo es nombre arroba ejemplo punto com.',
+        '@ is «arroba» and the dot is «punto».'),
+      T('Encantada de conocerte. ¿Quieres quedar otro día?', 'Nice to meet you. Want to meet up another day?',
+        'Accept with «Claro» or «Con gusto».',
+        ['claro', 'con gusto', 'buena idea', 'encantado', 'vale'],
+        'Claro, con gusto. ¡Buena idea!',
+        '«Buena idea» means good idea and is a friendly agreement.'),
+      T('¡Fue un placer conocerte! Hasta pronto.', 'It was a pleasure meeting you! See you soon.',
+        'Close with «Igualmente» and a goodbye.',
+        ['igualmente', 'un placer', 'hasta pronto', 'adios', 'nos vemos'],
+        'Igualmente, fue un placer. ¡Hasta pronto!',
+        '«Hasta pronto» means see you soon.')
     ]
   },
 
   directions: {
     scenarioTitle: '2-Month Exam Drill 3: Navigating Town & Directions',
-    goal: 'Ask where a place is ("¿Dónde está...?") and respond with left ("izquierda"), right ("derecha"), straight ("todo recto"), or distance cues.',
+    goal: 'Ask where a place is ("¿Dónde está...?") and respond with left ("izquierda"), right ("derecha"), or straight ("todo recto").',
     turns: [
       {
         speakerPrompt: 'Perdón, busco la biblioteca. ¿Sabes dónde está?',
@@ -129,34 +274,103 @@ window.ES_EXAM_SCENARIOS = {
         sampleReply: 'El café está a la izquierda.',
         coaching: 'Saying "a la izquierda" or "a la derecha" directly answers a two-choice direction prompt.'
       },
-      {
-        speakerPrompt: '¿Puedo ir caminando o necesito ir en carro?',
-        speakerEn: 'Can I walk or do I need to go by car?',
-        hintEs: 'Use "caminando", "a pie", or "carro" / "coche".',
-        requiredAny: ['caminando', 'a pie', 'carro', 'coche', 'puedes', 'puede'],
-        sampleReply: 'Puedes ir caminando; está a unos minutos.',
-        coaching: '"Caminando" or "a pie" are natural ways to say on foot.'
-      },
-      {
-        speakerPrompt: 'Disculpa, ¿dónde está la estación o el estacionamiento?',
-        speakerEn: 'Excuse me, where is the station or the parking lot?',
-        hintEs: 'Give a landmark or direction like "enfrente", "al lado", "derecha", or "izquierda".',
-        requiredAny: ['enfrente', 'al lado', 'derecha', 'izquierda', 'recto', 'esta', 'está', 'cerca'],
-        sampleReply: 'Está al lado del edificio, a la derecha.',
-        coaching: 'Adding a reference point like "al lado" or "enfrente" makes directions easier to follow.'
-      }
+      T('¿Cómo llego a la estación de autobuses?', 'How do I get to the bus station?',
+        'Give steps with «sigue», «gira», or «cruza».',
+        ['recto', 'derecha', 'izquierda', 'sigue', 'gira', 'cruza', 'calle'],
+        'Sigue todo recto dos calles y gira a la derecha.',
+        '«Sigue» (keep going) and «gira» (turn) are core direction verbs.'),
+      T('¿Está lejos para ir caminando?', 'Is it far to walk?',
+        'Say how many minutes: «a diez minutos a pie».',
+        ['cerca', 'lejos', 'minutos', 'caminando', 'a pie'],
+        'No, está a diez minutos a pie.',
+        '«A pie» means on foot.'),
+      T('Perdón, ¿hay un banco por aquí?', 'Excuse me, is there a bank around here?',
+        'Use «Sí, hay un banco...» plus a location.',
+        ['banco', 'hay', 'esta', 'enfrente', 'al lado', 'cerca'],
+        'Sí, hay un banco enfrente del parque.',
+        '«Hay» means there is/there are; «enfrente de» means across from.'),
+      T('¿Dónde está la farmacia?', 'Where is the pharmacy?',
+        'Use «al lado de», «detrás de», or «enfrente de».',
+        ['farmacia', 'al lado', 'detras', 'enfrente', 'esquina', 'esta'],
+        'La farmacia está al lado del supermercado.',
+        '«Al lado de» means next to.'),
+      T('¿Debo cruzar la calle?', 'Do I have to cross the street?',
+        'Say to cross at the light: «Cruza en el semáforo».',
+        ['cruza', 'cruce', 'semaforo', 'puente', 'calle'],
+        'Sí, cruza la calle en el semáforo.',
+        '«Cruza» is the informal command form of «cruzar».'),
+      T('¿Qué calle debo tomar?', 'Which street should I take?',
+        'Name the street type: «calle», «avenida».',
+        ['calle', 'avenida', 'toma', 'sigue', 'principal'],
+        'Toma la avenida principal hasta el final.',
+        '«Hasta el final» means to the end.'),
+      T('¿Cuántas cuadras son?', 'How many blocks is it?',
+        'Give a number: «dos cuadras», «tres cuadras».',
+        ['cuadra', 'cuadras', 'dos', 'tres', 'cuatro', 'cinco'],
+        'Son tres cuadras más.',
+        '«Cuadra» is a city block in Latin America.'),
+      T('¿Hay un semáforo en esa esquina?', 'Is there a traffic light on that corner?',
+        'Confirm and say where to turn.',
+        ['semaforo', 'esquina', 'hay', 'luz', 'gira'],
+        'Sí, hay un semáforo en la esquina; ahí gira a la izquierda.',
+        '«Ahí» means there.'),
+      T('¿Puedo ir en autobús o en taxi?', 'Can I go by bus or by taxi?',
+        'Name a transport option.',
+        ['autobus', 'bus', 'taxi', 'metro', 'caminar'],
+        'Puedes ir en autobús o caminar.',
+        '«En autobús», «en taxi», «a pie» are the usual transport phrases.'),
+      T('¿Dónde está el baño, por favor?', 'Where is the restroom, please?',
+        'Say where it is: «al fondo», «a la derecha».',
+        ['bano', 'al fondo', 'derecha', 'izquierda', 'esta', 'alli', 'alla'],
+        'El baño está al fondo, a la derecha.',
+        '«Al fondo» means at the back.'),
+      T('¿Está al lado o enfrente del hotel?', 'Is it next to or across from the hotel?',
+        'Choose «al lado» or «enfrente».',
+        ['al lado', 'enfrente', 'frente', 'detras', 'entre'],
+        'Está enfrente del hotel.',
+        '«Del» = «de + el».'),
+      T('¿Dónde está el hospital más cercano?', 'Where is the nearest hospital?',
+        'Say distance and direction.',
+        ['hospital', 'cercano', 'cerca', 'norte', 'sur', 'esta', 'a la'],
+        'Está a cinco minutos en coche, hacia el norte.',
+        '«En coche» means by car; «hacia» means toward.'),
+      T('Me perdí. ¿Puedes mostrarme en el mapa?', 'I am lost. Can you show me on the map?',
+        'Point out where you are: «Estamos aquí».',
+        ['mapa', 'mira', 'aqui', 'estamos', 'mostrar', 'claro'],
+        'Claro, mira el mapa. Estamos aquí.',
+        '«Estamos aquí» means we are here.'),
+      T('¿Voy bien por este camino?', 'Am I going the right way?',
+        'Confirm or correct: «Vas bien» or «Al revés».',
+        ['correcto', 'vas bien', 'sigue', 'camino', 'al reves', 'equivocado'],
+        'Sí, vas bien. Sigue recto.',
+        '«Vas bien» means you are on the right track.'),
+      T('¿Cómo llego al aeropuerto desde aquí?', 'How do I get to the airport from here?',
+        'Mention a road or vehicle.',
+        ['aeropuerto', 'coche', 'taxi', 'autopista', 'carretera', 'sigue'],
+        'Toma la autopista y sigue las señales.',
+        '«Autopista» is highway; «señales» are signs.'),
+      T('¿Puedes repetir las direcciones más despacio?', 'Can you repeat the directions more slowly?',
+        'Repeat them in order: «primero», «luego».',
+        ['derecha', 'izquierda', 'recto', 'despacio', 'repito', 'claro'],
+        'Claro. Primero recto, luego a la derecha.',
+        '«Primero... luego... después...» organizes directions.'),
+      T('Muchas gracias. ¡Ya lo veo! ¿Algo más?', 'Thank you very much. I see it now! Anything else?',
+        'Close politely: «De nada. ¡Buena suerte!»',
+        ['de nada', 'suerte', 'buen viaje', 'nada mas', 'no hay de que'],
+        'De nada. ¡Buena suerte!',
+        '«Buen viaje» is a nice farewell for travelers.')
     ]
   },
 
   daily: {
-    scenarioTitle: '2-Month Exam Drill 4: Everyday Conversation & Clarification',
-    goal: 'Explain that you are learning Spanish, ask someone to slow down or repeat, confirm understanding, and request help.',
+    scenarioTitle: 'Everyday Conversation Practice',
+    goal: 'Explain that you are learning Spanish, ask someone to slow down, and request help.',
     turns: [
       {
         speakerPrompt: '¡Hola! ¿Está aprendiendo español?',
         speakerEn: 'Hello! Are you learning Spanish?',
         hintEs: 'Try "Sí, estoy aprendiendo español" or "Un poco".',
-        requiredAny: ['estoy aprendiendo', 'un poco', 'si', 'sí'],
+        requiredAny: ['estoy aprendiendo', 'un poco', 'si'],
         sampleReply: 'Sí, estoy aprendiendo español.',
         coaching: 'Estoy aprendiendo means "I am learning." Adding sí makes the reply sound natural.'
       },
@@ -164,7 +378,7 @@ window.ES_EXAM_SCENARIOS = {
         speakerPrompt: '¿Quiere que hable más despacio?',
         speakerEn: 'Would you like me to speak more slowly?',
         hintEs: 'Answer politely with "Sí, por favor" or "No, gracias".',
-        requiredAny: ['si', 'sí', 'por favor', 'no gracias'],
+        requiredAny: ['si', 'por favor', 'no gracias'],
         sampleReply: 'Sí, por favor. Hable más despacio.',
         coaching: 'Por favor makes the request polite. Más despacio means "more slowly."'
       },
@@ -172,38 +386,107 @@ window.ES_EXAM_SCENARIOS = {
         speakerPrompt: '¿Necesita ayuda con algo?',
         speakerEn: 'Do you need help with anything?',
         hintEs: 'Use "Necesito ayuda" or politely say "No, gracias".',
-        requiredAny: ['necesito ayuda', 'no gracias', 'ayuda'],
+        requiredAny: ['necesito ayuda', 'no gracias'],
         sampleReply: 'Sí, necesito ayuda, por favor.',
         coaching: 'Necesito ayuda means "I need help." The checker looks for that key phrase, not perfect grammar.'
       },
-      {
-        speakerPrompt: '¿Entendiste lo que dije o quieres que lo repita?',
-        speakerEn: 'Did you understand what I said or do you want me to repeat it?',
-        hintEs: 'Reply with "entiendo", "no entiendo", or "repita" / "repetir".',
-        requiredAny: ['entiendo', 'no entiendo', 'repita', 'repetir', 'si', 'sí', 'claro'],
-        sampleReply: 'Entiendo un poco. ¿Puede repetir, por favor?',
-        coaching: 'Asking someone to repeat ("¿Puede repetir?") is a core survival skill in real conversations.'
-      },
-      {
-        speakerPrompt: '¿Cómo se dice "password" o "help" en español?',
-        speakerEn: 'How do you say "password" or "help" in Spanish?',
-        hintEs: 'Use "Se dice..." or give the Spanish word like "ayuda" or "contraseña".',
-        requiredAny: ['se dice', 'ayuda', 'contrasena', 'contraseña', 'clave'],
-        sampleReply: 'Se dice "ayuda" para help.',
-        coaching: '"¿Cómo se dice...?" and "Se dice..." let you bridge vocabulary gaps smoothly.'
-      }
+      T('¿Entiende lo que digo?', 'Do you understand what I am saying?',
+        'Say «Entiendo un poco» or «No entiendo».',
+        ['entiendo', 'un poco', 'no entiendo', 'mas o menos'],
+        'Entiendo un poco, pero no todo.',
+        'Being honest about your level helps people adjust how they speak.'),
+      T('¿Quiere que lo repita?', 'Would you like me to repeat it?',
+        'Ask for it again: «Repita, por favor».',
+        ['repita', 'repetir', 'otra vez', 'por favor', 'de nuevo'],
+        'Sí, repita otra vez, por favor.',
+        '«Otra vez» and «de nuevo» both mean again.'),
+      T('¿Cómo se dice «water» en español?', 'How do you say «water» in Spanish?',
+        'Give the Spanish word.',
+        ['agua'],
+        'Se dice «agua».',
+        '«Agua» is feminine but uses «el»: el agua.'),
+      T('¿Qué significa «mañana»?', 'What does «mañana» mean?',
+        'Explain in English or Spanish: tomorrow or morning.',
+        ['tomorrow', 'manana', 'morning', 'significa'],
+        'Significa «tomorrow» o «morning».',
+        '«Mañana» can mean tomorrow or morning depending on context.'),
+      T('¿Habla inglés?', 'Do you speak English?',
+        'Say «Hablo inglés» and mention Spanish.',
+        ['hablo', 'ingles', 'un poco', 'claro'],
+        'Sí, hablo inglés y un poco de español.',
+        '«Un poco de» means a little.'),
+      T('¿Puede escribirlo, por favor?', 'Can you write it down, please?',
+        'Agree: «Claro, lo escribo».',
+        ['escribir', 'escribo', 'papel', 'claro', 'gracias'],
+        'Claro, lo escribo aquí.',
+        '«Lo escribo» means I write it.'),
+      T('¿Cómo se pronuncia esta palabra?', 'How is this word pronounced?',
+        'Say it slowly: «Se pronuncia...».',
+        ['pronuncia', 'suena', 'repito', 'se dice', 'despacio'],
+        'Se pronuncia despacio: bue-nos dí-as.',
+        'Breaking words into syllables helps pronunciation.'),
+      T('No hay problema. ¿Tiene alguna pregunta?', 'No problem. Do you have any questions?',
+        'Ask your question: «Tengo una pregunta».',
+        ['pregunta', 'tengo una', 'quisiera preguntar'],
+        'Sí, tengo una pregunta.',
+        '«Pregunta» is a question; «preguntar» is to ask.'),
+      T('¿Qué necesita hoy?', 'What do you need today?',
+        'Use «Necesito...» or «Busco...».',
+        ['necesito', 'quiero', 'busco', 'ayuda'],
+        'Necesito información, por favor.',
+        '«Necesito» + noun is the simplest way to request something.'),
+      T('Un momento, por favor. Ya vuelvo.', 'One moment, please. I will be right back.',
+        'Say you will wait: «Claro, espero aquí».',
+        ['claro', 'espero', 'no hay problema', 'tranquilo', 'gracias'],
+        'Claro, espero aquí. Gracias.',
+        '«Espero» means I wait (or I hope).'),
+      T('¿Cómo se llama esto en español?', 'What is this called in Spanish?',
+        'Use «Se llama...».',
+        ['se llama', 'se dice', 'palabra'],
+        'Se llama «teléfono».',
+        '«Se llama» is the usual way to name an object.'),
+      T('Necesito llenar este formulario. ¿Me ayuda?', 'I need to fill out this form. Can you help me?',
+        'Offer help: «Claro, con gusto».',
+        ['ayudo', 'claro', 'con gusto', 'por supuesto', 'puedo'],
+        'Claro, con gusto. Le ayudo.',
+        '«Por supuesto» means of course.'),
+      T('¿Practica español todos los días?', 'Do you practice Spanish every day?',
+        'Say how often you practice.',
+        ['practico', 'todos los dias', 'cada dia', 'a veces', 'poco'],
+        'Practico español todos los días.',
+        '«Todos los días» means every day.'),
+      T('¡Muy bien! Su español es bueno.', 'Very good! Your Spanish is good.',
+        'Accept the compliment politely.',
+        ['gracias', 'muchas gracias', 'amable', 'estoy mejorando'],
+        'Muchas gracias. Estoy mejorando.',
+        '«Estoy mejorando» means I am improving.'),
+      T('¿Prefiere hablar despacio o rápido?', 'Do you prefer to speak slowly or quickly?',
+        'Pick one: «Prefiero hablar despacio».',
+        ['despacio', 'rapido', 'prefiero'],
+        'Prefiero hablar despacio.',
+        '«Prefiero» + infinitive states a preference.'),
+      T('Cuando no entienda, solo dígame. ¿De acuerdo?', 'When you do not understand, just tell me. Agreed?',
+        'Agree: «De acuerdo» or «Vale».',
+        ['de acuerdo', 'vale', 'esta bien', 'claro', 'entendido', 'gracias'],
+        'De acuerdo, gracias por su paciencia.',
+        '«Vale» is common in Spain; «de acuerdo» works everywhere.'),
+      T('¡Nos vemos la próxima semana para practicar!', 'See you next week to practice!',
+        'Confirm and say goodbye.',
+        ['nos vemos', 'hasta', 'proxima semana', 'claro', 'gracias', 'adios'],
+        'Sí, nos vemos la próxima semana. ¡Hasta luego!',
+        '«La próxima semana» means next week.')
     ]
   },
 
   food: {
-    scenarioTitle: '2-Month Exam Drill 5: Restaurant Ordering & Preferences',
-    goal: 'Order food or a drink politely, customize ingredients, ask recommendations, and handle the bill.',
+    scenarioTitle: 'Restaurant Conversation Practice',
+    goal: 'Order a drink politely, request a change, and ask for the check.',
     turns: [
       {
         speakerPrompt: 'Buenas tardes. ¿Qué desea pedir?',
         speakerEn: 'Good afternoon. What would you like to order?',
         hintEs: 'Start an order with "Quisiera..." or "Quiero...".',
-        requiredAny: ['quisiera', 'quiero', 'pedir'],
+        requiredAny: ['quisiera', 'quiero'],
         sampleReply: 'Quisiera un vaso de agua, por favor.',
         coaching: 'Quisiera is a polite way to say "I would like."'
       },
@@ -223,53 +506,91 @@ window.ES_EXAM_SCENARIOS = {
         sampleReply: 'No, gracias. La cuenta, por favor.',
         coaching: 'La cuenta, por favor is a common way to ask for the check.'
       },
-      {
-        speakerPrompt: '¿Qué me recomienda hoy del menú?',
-        speakerEn: 'What do you recommend for me from the menu today?',
-        hintEs: 'Try "Recomiendo...", "El pollo...", or "La especialidad...".',
-        requiredAny: ['recomiendo', 'pollo', 'carne', 'pescado', 'tacos', 'sopa', 'ensalada'],
-        sampleReply: 'Recomiendo el pollo con arroz.',
-        coaching: 'Naming a dish or using "Recomiendo..." helps you practice food vocabulary in context.'
-      },
-      {
-        speakerPrompt: '¿Todo estuvo bien con su comida?',
-        speakerEn: 'Was everything good with your meal?',
-        hintEs: 'Reply with "muy bien", "rico" / "delicioso", or "todo bien".',
-        requiredAny: ['bien', 'rico', 'delicioso', 'excelente', 'gracias'],
-        sampleReply: 'Sí, todo estuvo muy bien y muy rico. Gracias.',
-        coaching: '"Rico" is widely used in everyday Spanish to mean tasty or delicious.'
-      }
-    ]
-  },
-
-  numbers_time: {
-    scenarioTitle: '2-Month Exam Drill 6: Time, Schedules & Quantities',
-    goal: 'State the time or a meeting time, ask how much something costs or how many items you need, and confirm plans.',
-    turns: [
-      {
-        speakerPrompt: 'Disculpa, ¿qué hora es o a qué hora nos vemos?',
-        speakerEn: 'Excuse me, what time is it or what time do we meet?',
-        hintEs: 'Use "Son las...", "Es la...", or "A las...".',
-        requiredAny: ['son las', 'es la', 'a las', 'hora', 'manana', 'mañana', 'tarde'],
-        sampleReply: 'Nos vemos a las dos de la tarde.',
-        coaching: 'Use "Es la una" for 1:00 and "Son las..." for other hours.'
-      },
-      {
-        speakerPrompt: '¿Cuánto cuesta esto o cuántos necesitas?',
-        speakerEn: 'How much does this cost or how many do you need?',
-        hintEs: 'Respond with "Cuesta...", "Necesito...", or a number/quantity.',
-        requiredAny: ['cuesta', 'cuestan', 'necesito', 'dolares', 'dólares', 'uno', 'dos', 'tres'],
-        sampleReply: 'Necesito dos, por favor. ¿Cuánto cuesta cada uno?',
-        coaching: 'Pairing a quantity with a follow-up question keeps practical transactions moving.'
-      },
-      {
-        speakerPrompt: '¿Podemos confirmar la cita para mañana?',
-        speakerEn: 'Can we confirm the appointment for tomorrow?',
-        hintEs: 'Confirm with "Sí, confirmamos", "De acuerdo", or "Perfecto".',
-        requiredAny: ['si', 'sí', 'confirmamos', 'de acuerdo', 'perfecto', 'manana', 'mañana'],
-        sampleReply: 'Sí, confirmamos para mañana. ¡Nos vemos!',
-        coaching: '"De acuerdo" or "Perfecto" works well when locking in a time or plan.'
-      }
+      T('¿Qué desea tomar?', 'What would you like to drink?',
+        'Order a drink with «Quisiera...».',
+        ['quisiera', 'quiero', 'agua', 'cafe', 'jugo', 'refresco', 'cerveza'],
+        'Quisiera un café con leche, por favor.',
+        '«Café con leche» is coffee with milk.'),
+      T('¿Prefiere agua con gas o sin gas?', 'Do you prefer sparkling or still water?',
+        'Choose «con gas» or «sin gas».',
+        ['con gas', 'sin gas'],
+        'Sin gas, por favor.',
+        '«Con gas» is sparkling; «sin gas» is still.'),
+      T('¿Quiere ver el menú?', 'Would you like to see the menu?',
+        'Say yes politely.',
+        ['menu', 'carta', 'por favor', 'gracias', 'claro'],
+        'Sí, el menú, por favor.',
+        '«Menú» and «carta» both mean menu.'),
+      T('Hoy el pollo está muy bueno. ¿Lo quiere?', 'The chicken is very good today. Do you want it?',
+        'Order it: «Quisiera el pollo».',
+        ['pollo', 'quiero', 'quisiera', 'lo pruebo', 'me gustaria'],
+        'Sí, quisiera el pollo, por favor.',
+        '«Me gustaría» is another polite way to say I would like.'),
+      T('¿Cómo quiere la carne: poco hecha o bien hecha?', 'How do you want the meat: rare or well done?',
+        'Choose «poco hecha», «término medio», or «bien hecha».',
+        ['poco hecha', 'bien hecha', 'termino medio', 'medio'],
+        'Bien hecha, por favor.',
+        '«Término medio» means medium.'),
+      T('¿Es alérgico a algo?', 'Are you allergic to anything?',
+        'Say «No soy alérgico a nada» or name an allergy.',
+        ['alergico', 'alergia', 'no soy', 'nueces', 'gluten', 'nada'],
+        'No soy alérgico a nada.',
+        'Women say «alérgica».'),
+      T('¿Quiere arroz o papas?', 'Do you want rice or potatoes?',
+        'Pick a side dish.',
+        ['arroz', 'papas', 'patatas', 'ensalada'],
+        'Arroz, por favor.',
+        '«Papas» in Latin America; «patatas» in Spain.'),
+      T('¿Quiere algo de beber con la comida?', 'Would you like something to drink with your meal?',
+        'Order a drink.',
+        ['agua', 'jugo', 'refresco', 'cerveza', 'te helado', 'vino', 'quisiera'],
+        'Un té helado, por favor.',
+        '«Té helado» is iced tea.'),
+      T('Aquí tiene su plato. ¡Buen provecho!', 'Here is your dish. Enjoy your meal!',
+        'Say thanks and return the wish.',
+        ['gracias', 'igualmente', 'provecho', 'muy amable'],
+        'Gracias, igualmente.',
+        '«Buen provecho» is said before eating.'),
+      T('¿Todo está bien con su comida?', 'Is everything okay with your meal?',
+        'Say it is delicious.',
+        ['esta delicioso', 'delicioso', 'muy rico', 'rico', 'bueno', 'bien', 'perfecto'],
+        'Sí, está delicioso, gracias.',
+        '«Rico» and «delicioso» both mean tasty.'),
+      T('Veo que la sopa está intacta. ¿Hay algún problema?', 'I see the soup is untouched. Is there a problem?',
+        'Explain: «Está fría».',
+        ['fria', 'frio', 'caliente', 'problema', 'calentar', 'sopa'],
+        'Está un poco fría. ¿Puede calentarla?',
+        '«Frío/fría» is cold; «caliente» is hot.'),
+      T('¡Claro! Se la calentamos enseguida. ¿Quiere postre?', 'Of course! We will heat it right away. Would you like dessert?',
+        'Order dessert or decline.',
+        ['postre', 'helado', 'flan', 'pastel', 'no gracias', 'quisiera'],
+        'Sí, quisiera un flan, por favor.',
+        '«Flan» is a classic caramel custard dessert.'),
+      T('¿Quiere pagar con tarjeta o en efectivo?', 'Do you want to pay by card or cash?',
+        'Choose «tarjeta» or «efectivo».',
+        ['tarjeta', 'efectivo'],
+        'Con tarjeta, por favor.',
+        '«En efectivo» means in cash.'),
+      T('¿Quiere la cuenta junta o separada?', 'Do you want one check or separate checks?',
+        'Choose «junta» or «separada».',
+        ['junta', 'separada', 'juntos', 'separados'],
+        'Junta, por favor.',
+        '«Separada» means separate.'),
+      T('¿Desea dejar propina?', 'Would you like to leave a tip?',
+        'Say you will leave a tip.',
+        ['propina', 'dejo', 'claro', 'gracias'],
+        'Sí, dejo propina. Muchas gracias.',
+        '«Propina» is a tip.'),
+      T('¿Necesita un recibo?', 'Do you need a receipt?',
+        'Answer with «recibo» or «factura».',
+        ['recibo', 'factura', 'por favor', 'no gracias'],
+        'Sí, el recibo, por favor.',
+        '«Factura» is an invoice.'),
+      T('¡Gracias por venir! ¡Que tenga un buen día!', 'Thanks for coming! Have a good day!',
+        'Return the courtesy.',
+        ['gracias', 'igualmente', 'hasta luego', 'adios', 'buen dia'],
+        'Gracias, igualmente. ¡Hasta luego!',
+        '«Que tenga un buen día» is the formal version of have a good day.')
     ]
   }
 };
@@ -279,8 +600,7 @@ const examProgress = {
   names: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
   directions: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
   daily: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
-  food: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
-  numbers_time: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
+  food: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
 };
 
 function escapeHtml(value) {
@@ -291,14 +611,6 @@ function escapeHtml(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[character]);
-}
-
-function getLevelBand(turnIndex, totalTurns) {
-  if (totalTurns <= 1) return 'Level 1 • Foundation';
-  const ratio = turnIndex / (totalTurns - 1);
-  if (ratio < 0.4) return 'Level 1 • Foundation';
-  if (ratio < 0.75) return 'Level 2 • Expanding';
-  return 'Level 3 • Exam Readiness';
 }
 
 window.resetExamState = function resetExamState() {
@@ -369,13 +681,12 @@ window.renderExamSection = function renderExamSection(modKey) {
 
   const totalTurns = scenario.turns.length;
   const activeTurn = scenario.turns[Math.min(state.turnIndex, totalTurns - 1)];
-  const currentLevel = getLevelBand(state.turnIndex, totalTurns);
 
   const historyHtml = state.history.length
     ? `
       <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
         <div class="text-[11px] font-bold uppercase text-slate-400">Conversation Log</div>
-        ${state.history.map((entry) => `
+        ${state.history.map((entry, idx) => `
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
             <div class="font-semibold text-brandNavy dark:text-white">Turn ${entry.turnIndex + 1} Partner: "${entry.speaker}"</div>
             <div class="font-mono text-slate-700 dark:text-slate-200">Your Reply: "${escapeHtml(entry.userReply)}"</div>
@@ -411,7 +722,7 @@ window.renderExamSection = function renderExamSection(modKey) {
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 max-w-2xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
         <span class="uppercase text-emerald-600">${scenario.scenarioTitle}</span>
-        <span class="text-slate-500">${currentLevel} • Turn ${state.turnIndex + 1} of ${totalTurns}</span>
+        <span class="text-slate-500">Turn ${state.turnIndex + 1} of ${totalTurns}</span>
       </div>
 
       <p class="text-xs text-slate-500 dark:text-slate-400">${scenario.goal}</p>
