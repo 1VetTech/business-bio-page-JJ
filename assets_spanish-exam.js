@@ -9,7 +9,7 @@
 window.ES_EXAM_SCENARIOS = {
   greetings: {
     scenarioTitle: '2-Month Exam Drill 1: Morning Greeting & Courtesy',
-    goal: 'Greet someone politely, respond to "How are you?", and ask for a moment.',
+    goal: 'Greet someone politely, respond to "How are you?", ask for a moment, and transition smoothly into a conversation or farewell.',
     turns: [
       {
         speakerPrompt: '¡Buenos días! ¿Cómo estás hoy?',
@@ -34,13 +34,29 @@ window.ES_EXAM_SCENARIOS = {
         requiredAny: ['mucho gusto', 'de nada', 'igualmente', 'gracias'],
         sampleReply: '¡Mucho gusto! De nada.',
         coaching: 'Closing with "Mucho gusto" or "De nada" wraps up polite introductions cleanly.'
+      },
+      {
+        speakerPrompt: '¿Cómo te va con tu práctica de español esta semana?',
+        speakerEn: 'How is your Spanish practice going this week?',
+        hintEs: 'Answer with "bien", "poco a poco" (little by little), or "estoy practicando".',
+        requiredAny: ['bien', 'poco a poco', 'practicando', 'mejor', 'regular'],
+        sampleReply: 'Va bien, poco a poco. Estoy practicando todos los días.',
+        coaching: '"Poco a poco" is a great way to show steady progress without pressure.'
+      },
+      {
+        speakerPrompt: 'Tengo que irme ahora. ¡Que tengas un buen día!',
+        speakerEn: 'I have to go now. Have a good day!',
+        hintEs: 'Respond with a farewell like "Igualmente", "Adiós", or "Hasta luego".',
+        requiredAny: ['igualmente', 'adios', 'adiós', 'hasta luego', 'nos vemos', 'buen dia', 'buen día'],
+        sampleReply: '¡Igualmente! Hasta luego.',
+        coaching: '"Igualmente" mirrors the other person\'s good wish cleanly before saying goodbye.'
       }
     ]
   },
 
   names: {
     scenarioTitle: '2-Month Exam Drill 2: Introductions & Origin',
-    goal: 'Give your name using "Me llamo" or "Mi nombre es", state where you are from, and ask the other person.',
+    goal: 'Give your name using "Me llamo" or "Mi nombre es", state where you are from, share what you do, and keep the chat going.',
     turns: [
       {
         speakerPrompt: '¡Hola! ¿Cómo te llamas?',
@@ -65,13 +81,29 @@ window.ES_EXAM_SCENARIOS = {
         requiredAny: ['nombre', 'me llamo', 'jj', 'eric'],
         sampleReply: 'Mi nombre es Eric, y me dicen JJ.',
         coaching: 'Practicing both "Me llamo" and "Mi nombre es" prepares you for casual and formal chats.'
+      },
+      {
+        speakerPrompt: '¿Vives aquí en la ciudad o vienes de otra parte?',
+        speakerEn: 'Do you live here in the city or come from somewhere else?',
+        hintEs: 'Use "Vivo en..." or "Vengo de...".',
+        requiredAny: ['vivo en', 'vengo de', 'aqui', 'aquí', 'georgia'],
+        sampleReply: 'Vivo en Georgia, cerca de aquí.',
+        coaching: '"Vivo en..." lets you state your current home even if you grew up elsewhere.'
+      },
+      {
+        speakerPrompt: '¿A qué te dedicas o qué estudias?',
+        speakerEn: 'What do you do for work or what do you study?',
+        hintEs: 'Try "Trabajo en...", "Soy...", or "Estudio...".',
+        requiredAny: ['trabajo', 'soy', 'estudio', 'tecnologia', 'tecnología', 'seguridad', 'redes'],
+        sampleReply: 'Trabajo en tecnología y redes, y también estudio.',
+        coaching: 'In Spanish, professions and roles after "soy" usually do not take an article like "un" or "una".'
       }
     ]
   },
 
   directions: {
     scenarioTitle: '2-Month Exam Drill 3: Navigating Town & Directions',
-    goal: 'Ask where a place is ("¿Dónde está...?") and respond with left ("izquierda"), right ("derecha"), or straight ("todo recto").',
+    goal: 'Ask where a place is ("¿Dónde está...?") and respond with left ("izquierda"), right ("derecha"), straight ("todo recto"), or distance cues.',
     turns: [
       {
         speakerPrompt: 'Perdón, busco la biblioteca. ¿Sabes dónde está?',
@@ -96,19 +128,35 @@ window.ES_EXAM_SCENARIOS = {
         requiredAny: ['izquierda', 'derecha'],
         sampleReply: 'El café está a la izquierda.',
         coaching: 'Saying "a la izquierda" or "a la derecha" directly answers a two-choice direction prompt.'
+      },
+      {
+        speakerPrompt: '¿Puedo ir caminando o necesito ir en carro?',
+        speakerEn: 'Can I walk or do I need to go by car?',
+        hintEs: 'Use "caminando", "a pie", or "carro" / "coche".',
+        requiredAny: ['caminando', 'a pie', 'carro', 'coche', 'puedes', 'puede'],
+        sampleReply: 'Puedes ir caminando; está a unos minutos.',
+        coaching: '"Caminando" or "a pie" are natural ways to say on foot.'
+      },
+      {
+        speakerPrompt: 'Disculpa, ¿dónde está la estación o el estacionamiento?',
+        speakerEn: 'Excuse me, where is the station or the parking lot?',
+        hintEs: 'Give a landmark or direction like "enfrente", "al lado", "derecha", or "izquierda".',
+        requiredAny: ['enfrente', 'al lado', 'derecha', 'izquierda', 'recto', 'esta', 'está', 'cerca'],
+        sampleReply: 'Está al lado del edificio, a la derecha.',
+        coaching: 'Adding a reference point like "al lado" or "enfrente" makes directions easier to follow.'
       }
     ]
   },
 
   daily: {
-    scenarioTitle: 'Everyday Conversation Practice',
-    goal: 'Explain that you are learning Spanish, ask someone to slow down, and request help.',
+    scenarioTitle: '2-Month Exam Drill 4: Everyday Conversation & Clarification',
+    goal: 'Explain that you are learning Spanish, ask someone to slow down or repeat, confirm understanding, and request help.',
     turns: [
       {
         speakerPrompt: '¡Hola! ¿Está aprendiendo español?',
         speakerEn: 'Hello! Are you learning Spanish?',
         hintEs: 'Try "Sí, estoy aprendiendo español" or "Un poco".',
-        requiredAny: ['estoy aprendiendo', 'un poco', 'si'],
+        requiredAny: ['estoy aprendiendo', 'un poco', 'si', 'sí'],
         sampleReply: 'Sí, estoy aprendiendo español.',
         coaching: 'Estoy aprendiendo means "I am learning." Adding sí makes the reply sound natural.'
       },
@@ -116,7 +164,7 @@ window.ES_EXAM_SCENARIOS = {
         speakerPrompt: '¿Quiere que hable más despacio?',
         speakerEn: 'Would you like me to speak more slowly?',
         hintEs: 'Answer politely with "Sí, por favor" or "No, gracias".',
-        requiredAny: ['si', 'por favor', 'no gracias'],
+        requiredAny: ['si', 'sí', 'por favor', 'no gracias'],
         sampleReply: 'Sí, por favor. Hable más despacio.',
         coaching: 'Por favor makes the request polite. Más despacio means "more slowly."'
       },
@@ -124,22 +172,38 @@ window.ES_EXAM_SCENARIOS = {
         speakerPrompt: '¿Necesita ayuda con algo?',
         speakerEn: 'Do you need help with anything?',
         hintEs: 'Use "Necesito ayuda" or politely say "No, gracias".',
-        requiredAny: ['necesito ayuda', 'no gracias'],
+        requiredAny: ['necesito ayuda', 'no gracias', 'ayuda'],
         sampleReply: 'Sí, necesito ayuda, por favor.',
         coaching: 'Necesito ayuda means "I need help." The checker looks for that key phrase, not perfect grammar.'
+      },
+      {
+        speakerPrompt: '¿Entendiste lo que dije o quieres que lo repita?',
+        speakerEn: 'Did you understand what I said or do you want me to repeat it?',
+        hintEs: 'Reply with "entiendo", "no entiendo", or "repita" / "repetir".',
+        requiredAny: ['entiendo', 'no entiendo', 'repita', 'repetir', 'si', 'sí', 'claro'],
+        sampleReply: 'Entiendo un poco. ¿Puede repetir, por favor?',
+        coaching: 'Asking someone to repeat ("¿Puede repetir?") is a core survival skill in real conversations.'
+      },
+      {
+        speakerPrompt: '¿Cómo se dice "password" o "help" en español?',
+        speakerEn: 'How do you say "password" or "help" in Spanish?',
+        hintEs: 'Use "Se dice..." or give the Spanish word like "ayuda" or "contraseña".',
+        requiredAny: ['se dice', 'ayuda', 'contrasena', 'contraseña', 'clave'],
+        sampleReply: 'Se dice "ayuda" para help.',
+        coaching: '"¿Cómo se dice...?" and "Se dice..." let you bridge vocabulary gaps smoothly.'
       }
     ]
   },
 
   food: {
-    scenarioTitle: 'Restaurant Conversation Practice',
-    goal: 'Order a drink politely, request a change, and ask for the check.',
+    scenarioTitle: '2-Month Exam Drill 5: Restaurant Ordering & Preferences',
+    goal: 'Order food or a drink politely, customize ingredients, ask recommendations, and handle the bill.',
     turns: [
       {
         speakerPrompt: 'Buenas tardes. ¿Qué desea pedir?',
         speakerEn: 'Good afternoon. What would you like to order?',
         hintEs: 'Start an order with "Quisiera..." or "Quiero...".',
-        requiredAny: ['quisiera', 'quiero'],
+        requiredAny: ['quisiera', 'quiero', 'pedir'],
         sampleReply: 'Quisiera un vaso de agua, por favor.',
         coaching: 'Quisiera is a polite way to say "I would like."'
       },
@@ -158,6 +222,53 @@ window.ES_EXAM_SCENARIOS = {
         requiredAny: ['la cuenta', 'no gracias'],
         sampleReply: 'No, gracias. La cuenta, por favor.',
         coaching: 'La cuenta, por favor is a common way to ask for the check.'
+      },
+      {
+        speakerPrompt: '¿Qué me recomienda hoy del menú?',
+        speakerEn: 'What do you recommend for me from the menu today?',
+        hintEs: 'Try "Recomiendo...", "El pollo...", or "La especialidad...".',
+        requiredAny: ['recomiendo', 'pollo', 'carne', 'pescado', 'tacos', 'sopa', 'ensalada'],
+        sampleReply: 'Recomiendo el pollo con arroz.',
+        coaching: 'Naming a dish or using "Recomiendo..." helps you practice food vocabulary in context.'
+      },
+      {
+        speakerPrompt: '¿Todo estuvo bien con su comida?',
+        speakerEn: 'Was everything good with your meal?',
+        hintEs: 'Reply with "muy bien", "rico" / "delicioso", or "todo bien".',
+        requiredAny: ['bien', 'rico', 'delicioso', 'excelente', 'gracias'],
+        sampleReply: 'Sí, todo estuvo muy bien y muy rico. Gracias.',
+        coaching: '"Rico" is widely used in everyday Spanish to mean tasty or delicious.'
+      }
+    ]
+  },
+
+  numbers_time: {
+    scenarioTitle: '2-Month Exam Drill 6: Time, Schedules & Quantities',
+    goal: 'State the time or a meeting time, ask how much something costs or how many items you need, and confirm plans.',
+    turns: [
+      {
+        speakerPrompt: 'Disculpa, ¿qué hora es o a qué hora nos vemos?',
+        speakerEn: 'Excuse me, what time is it or what time do we meet?',
+        hintEs: 'Use "Son las...", "Es la...", or "A las...".',
+        requiredAny: ['son las', 'es la', 'a las', 'hora', 'manana', 'mañana', 'tarde'],
+        sampleReply: 'Nos vemos a las dos de la tarde.',
+        coaching: 'Use "Es la una" for 1:00 and "Son las..." for other hours.'
+      },
+      {
+        speakerPrompt: '¿Cuánto cuesta esto o cuántos necesitas?',
+        speakerEn: 'How much does this cost or how many do you need?',
+        hintEs: 'Respond with "Cuesta...", "Necesito...", or a number/quantity.',
+        requiredAny: ['cuesta', 'cuestan', 'necesito', 'dolares', 'dólares', 'uno', 'dos', 'tres'],
+        sampleReply: 'Necesito dos, por favor. ¿Cuánto cuesta cada uno?',
+        coaching: 'Pairing a quantity with a follow-up question keeps practical transactions moving.'
+      },
+      {
+        speakerPrompt: '¿Podemos confirmar la cita para mañana?',
+        speakerEn: 'Can we confirm the appointment for tomorrow?',
+        hintEs: 'Confirm with "Sí, confirmamos", "De acuerdo", or "Perfecto".',
+        requiredAny: ['si', 'sí', 'confirmamos', 'de acuerdo', 'perfecto', 'manana', 'mañana'],
+        sampleReply: 'Sí, confirmamos para mañana. ¡Nos vemos!',
+        coaching: '"De acuerdo" or "Perfecto" works well when locking in a time or plan.'
       }
     ]
   }
@@ -168,7 +279,8 @@ const examProgress = {
   names: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
   directions: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
   daily: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
-  food: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
+  food: { turnIndex: 0, history: [], completedTurns: 0, finished: false },
+  numbers_time: { turnIndex: 0, history: [], completedTurns: 0, finished: false }
 };
 
 function escapeHtml(value) {
@@ -179,6 +291,14 @@ function escapeHtml(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[character]);
+}
+
+function getLevelBand(turnIndex, totalTurns) {
+  if (totalTurns <= 1) return 'Level 1 • Foundation';
+  const ratio = turnIndex / (totalTurns - 1);
+  if (ratio < 0.4) return 'Level 1 • Foundation';
+  if (ratio < 0.75) return 'Level 2 • Expanding';
+  return 'Level 3 • Exam Readiness';
 }
 
 window.resetExamState = function resetExamState() {
@@ -249,12 +369,13 @@ window.renderExamSection = function renderExamSection(modKey) {
 
   const totalTurns = scenario.turns.length;
   const activeTurn = scenario.turns[Math.min(state.turnIndex, totalTurns - 1)];
+  const currentLevel = getLevelBand(state.turnIndex, totalTurns);
 
   const historyHtml = state.history.length
     ? `
       <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
         <div class="text-[11px] font-bold uppercase text-slate-400">Conversation Log</div>
-        ${state.history.map((entry, idx) => `
+        ${state.history.map((entry) => `
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
             <div class="font-semibold text-brandNavy dark:text-white">Turn ${entry.turnIndex + 1} Partner: "${entry.speaker}"</div>
             <div class="font-mono text-slate-700 dark:text-slate-200">Your Reply: "${escapeHtml(entry.userReply)}"</div>
@@ -290,7 +411,7 @@ window.renderExamSection = function renderExamSection(modKey) {
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 max-w-2xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
         <span class="uppercase text-emerald-600">${scenario.scenarioTitle}</span>
-        <span class="text-slate-500">Turn ${state.turnIndex + 1} of ${totalTurns}</span>
+        <span class="text-slate-500">${currentLevel} • Turn ${state.turnIndex + 1} of ${totalTurns}</span>
       </div>
 
       <p class="text-xs text-slate-500 dark:text-slate-400">${scenario.goal}</p>
