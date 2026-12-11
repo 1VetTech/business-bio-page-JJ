@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Topology Tycoon ★ 1VETTECH COMMAND HUB</title>
-  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand-mark.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <strong class="text-amber-300 text-base sm:text-lg font-display">ERIC C. JAMES ("JJ") — Topology Tycoon</strong>
           </div>
         </div>
-        <button type="button" onclick="resetTycoonGame()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/25 cursor-pointer">
+        <button type="button" onclick="resetTycoonGame(true)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/25 cursor-pointer">
           🔄 New Game (2–4 Players)
         </button>
       </div>
@@ -98,6 +98,7 @@
 
       <div id="tycoon-board">
         <div id="tycoon-center">
+          <img src="assets/tycoon-mascot.png" alt="1VetTech network squirrel mascot" class="w-28 sm:w-40 h-auto rounded-xl shadow-md" />
           <h2 class="font-display text-lg sm:text-2xl text-[#0b4a2f] leading-tight">1VETTECH<br>TOPOLOGY TYCOON</h2>
           <div class="flex gap-3 text-3xl sm:text-5xl">
             <span id="ty-d1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white shadow flex items-center justify-center text-red-600">⚀</span>
