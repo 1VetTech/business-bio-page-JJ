@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Community Outreach ★ 1VETTECH COMMAND HUB</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0a1f44',
+            brandDeep: '#07142e',
+            brandBlue: '#1d4ed8',
+            brandCrimson: '#c8102e',
+            brandEmerald: '#10b981'
+          },
+          fontFamily: {
+            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-brandNavy dark:text-slate-100 font-sans">
+  <div class="stripe-bar" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
+          1VT
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
+            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
+            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
+          🌙 Dark Mode
+        </button>
+        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <span id="calLockIcon">🔒</span>
+          <span>Private Ops &amp; Calendar</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a>
+          <a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech &amp; Bio</a>
+          <a href="community.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🤝 Community &amp; Golf</a>
+          <a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a>
+          <a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a>
+          <a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a>
+          <a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a>
+          <a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🚚 2 Boses</a>
+          <a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
+        </div>
+        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
+          ADMIN
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+    <span id="globalToastMsg">Ready</span>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Hero Banner -->
+    <section class="bg-brandNavy text-white rounded-2xl p-6 sm:p-8 border border-white/15 shadow-xl relative overflow-hidden">
+      <div class="relative z-10 max-w-3xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-brandCrimson/20 border border-rose-400/40 text-rose-300 font-mono text-xs font-bold uppercase tracking-wider">
+          Service Beyond The Uniform • LaGrange, GA &amp; Surrounding Areas
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl tracking-wide leading-tight">
+          Paws, Fairways &amp; <span class="text-brandEmerald">Community Support.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+          Outside of securing enterprise networks, I volunteer my time to support and help rehome animals in need and teach golf fundamentals to beginners, youth, and fellow veterans.
+        </p>
+      </div>
+    </section>
+
+    <!-- Two-Column Mission Pillars -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Pillar 1: Animal Rescue & Rehoming -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-rose-500/10 text-brandCrimson dark:text-rose-400 font-mono text-xs font-bold uppercase">
+              🐾 Animal Advocacy
+            </span>
+            <span class="text-2xl" aria-hidden="true">🐕🐈</span>
+          </div>
+          <h2 class="font-display text-2xl text-brandNavy dark:text-white">
+            Animal Support &amp; <span class="text-brandCrimson">Safe Rehoming</span>
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Every animal deserves a safe, loving home. As an independent third-party volunteer, I assist with temporary care, supply support, transport, and connecting displaced or stray pets with vetted families and official local shelters.
+          </p>
+
+          <div class="space-y-2.5 pt-2">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brandNavy dark:text-white">🏡 Responsible Rehoming Placement</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Helping match dogs and cats with stable, caring households when owners face hardship or strays need a fresh start.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brandNavy dark:text-white">🥣 Food, Supplies &amp; Shelter Aid</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Providing essential pet food, crates, and basic care supplies to keep animals healthy while transitioning to new homes.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brandNavy dark:text-white">🎖️ Companion Pets for Veterans</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Connecting gentle, well-mannered rescue animals with fellow veterans looking for loyal companionship.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Have an animal needing placement or supplies?</span>
+          <a href="bio.html" class="px-4 py-2 rounded-xl bg-brandCrimson hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm">
+            Reach Out to JJ →
+          </a>
+        </div>
+      </section>
+
+      <!-- Pillar 2: Golf Basics Coaching -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-brandEmerald font-mono text-xs font-bold uppercase">
+              ⛳ Fundamentals &amp; Mentorship
+            </span>
+            <span class="text-2xl" aria-hidden="true">🏌️‍♂️</span>
+          </div>
+          <h2 class="font-display text-2xl text-brandNavy dark:text-white">
+            Golf Basics <span class="text-brandEmerald">&amp; Range Coaching</span>
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Golf builds patience, discipline, and focus—and it shouldn't feel intimidating. I teach straightforward, stress-free golf fundamentals so newcomers can step onto the tee box with confidence.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <span class="font-mono text-[11px] font-bold text-brandEmerald">MODULE 01</span>
+              <h3 class="text-xs font-bold text-brandNavy dark:text-white mt-0.5">Grip, Stance &amp; Posture</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Building a repeatable setup, proper alignment, and balanced athletic posture before swinging.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <span class="font-mono text-[11px] font-bold text-brandEmerald">MODULE 02</span>
+              <h3 class="text-xs font-bold text-brandNavy dark:text-white mt-0.5">Irons &amp; Ball Contact</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Controlled half-swings to full iron swings focused on clean strike and tempo over raw power.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <span class="font-mono text-[11px] font-bold text-brandEmerald">MODULE 03</span>
+              <h3 class="text-xs font-bold text-brandNavy dark:text-white mt-0.5">Chipping &amp; Putting</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Short-game touch, distance control, and green-reading basics where scores are actually saved.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <span class="font-mono text-[11px] font-bold text-brandEmerald">MODULE 04</span>
+              <h3 class="text-xs font-bold text-brandNavy dark:text-white mt-0.5">Course Etiquette &amp; Rules</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Pace of play, club selection, and course awareness so beginners feel right at home on any course.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Open to beginners, youth &amp; veterans</span>
+          <a href="bio.html" class="px-4 py-2 rounded-xl bg-brandEmerald hover:bg-emerald-600 text-brandNavy text-xs font-bold transition shadow-sm">
+            Book a Basics Session →
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Official Shelters & Adoption Directory -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-brandCrimson">
+            🏥 Direct Shelter &amp; Adoption Contacts
+          </span>
+          <h2 class="font-display text-2xl text-brandNavy dark:text-white mt-1">
+            Official Local Shelters &amp; <span class="text-brandBlue dark:text-cyan-400">Humane Societies</span>
+          </h2>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-semibold">
+          ℹ️ Independent 3rd-Party Volunteer Directory
+        </span>
+      </div>
+
+      <!-- Third-Party Volunteer Disclaimer -->
+      <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-brandCrimson text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <strong>Volunteer Notice:</strong> Eric C. James ("JJ") / 1VetTech acts strictly as an <strong>independent third-party volunteer</strong> and is not an official shelter, municipal agency, or licensed rescue facility. If you are looking to adopt a pet, report a stray, or surrender/assist an animal in urgent need, please contact these official shelters and humane societies directly using the links below:
+      </div>
+
+      <!-- Shelter Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- LaGrange Animal Shelter -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-brandBlue/10 text-brandBlue dark:text-cyan-300 font-mono text-[10px] font-bold uppercase">
+              Municipal Animal Shelter
+            </span>
+            <h3 class="font-display text-base text-brandNavy dark:text-white">
+              LaGrange Animal Shelter
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              📍 <a href="https://maps.google.com/?q=1390+Orchard+Hill+Rd,+LaGrange,+GA" target="_blank" rel="noopener noreferrer" class="hover:underline">1390 Orchard Hill Rd, LaGrange, GA</a>
+            </p>
+            <p class="text-xs font-mono text-slate-600 dark:text-slate-300">
+              📞 <a href="tel:7062983606" class="hover:underline">(706) 298-3606</a>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+            <a href="tel:7062983606" class="flex-1 text-center px-3 py-2 rounded
