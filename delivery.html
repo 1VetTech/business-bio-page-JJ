@@ -1,150 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>2 Boses Delivery Service ★ 1VETTECH COMMAND HUB</title>
-  <link rel="icon" href="assets/brand-mark.png" type="image/png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brandNavy: '#0a1f44',
-            brandDeep: '#07142e',
-            brandBlue: '#1d4ed8',
-            brandCrimson: '#c8102e',
-            brandEmerald: '#10b981'
-          },
-          fontFamily: {
-            display: ['"Alfa Slab One"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="assets/site.css" />
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c15">
+<meta name="description" content="2 Boses Delivery Service offers in-town moves for $150, an additional $150 for out-of-town moves, and appliance removal for $300.">
+<title>2 Boses Delivery Service | 1VETTECH</title>
+<link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
-<body>
-  <div class="stripe-bar" aria-hidden="true"></div>
-  <header class="sticky top-0 z-40 bg-brandNavy/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2.5 text-left group">
-        <div class="w-9 h-9 rounded-lg bg-brandCrimson border border-white/30 flex items-center justify-center font-display text-sm text-white shadow-sm group-hover:scale-105 transition">
-          1VT
-        </div>
-        <div>
-          <span class="font-display text-sm sm:text-base tracking-wide block leading-tight">
-            ERIC C. JAMES ("JJ") <span class="text-rose-400">★</span> 1VETTECH COMMAND HUB
-          </span>
-          <span class="text-[10px] uppercase tracking-widest text-slate-300 block">
-            SFC (Ret.) • CompTIA Network+ • Zero-Trust Infrastructure • LaGrange, GA
-          </span>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-2">
-        <button type="button" id="themeToggleBtn" onclick="toggleGlobalTheme()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition cursor-pointer">
-          🌙 Dark Mode
-        </button>
-        <button type="button" id="privateCalBtn" onclick="openPrivateDrawer()" class="px-3.5 py-1.5 rounded-lg bg-brandCrimson hover:bg-rose-700 border border-rose-400/40 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
-          <span id="calLockIcon">🔒</span>
-          <span>Private Ops &amp; Calendar</span>
-        </button>
-      </div>
-    </div>
-
-    <nav aria-label="Primary Pages" class="bg-brandDeep/90 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
-        <div class="flex items-center gap-1.5">
-          <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🏠 Command Hub</a><a href="bio.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🛡️ 1VetTech & Bio</a><a href="tycoon.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🎲 Topology Tycoon</a><a href="ejpt.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">⚡ eJPT v2 Hub</a><a href="spanish.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🌎 ¡HolaMundo!</a><a href="defender-hunter.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">🐶 Defender Hunter</a><a href="delivery.html" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-brandBlue text-white shadow-sm transition">🚚 2 Boses</a><a href="ads.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-white/10 transition">📺 Ads</a>
-        </div>
-        <a href="admin.html" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-amber-300 shrink-0">
-          ADMIN
-        </a>
-      </div>
-    </nav>
-  </header>
-
-  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white border border-brandEmerald/50 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
-    <span id="globalToastMsg">Ready</span>
+<body data-page="delivery">
+<div id="site-header"></div>
+<main class="page-shell" id="main-content">
+    <!-- Page content begins here. --><section class="hero"><div class="container hero-grid"><div><span class="eyebrow">Local help with the heavy lifting</span><h1>2 Boses <span class="accent">Delivery Service.</span></h1><p class="lead">Delivery and moving support for in-town and out-of-town jobs, with appliance removal available as a separate service.</p><div class="button-row"><a class="button button-primary" href="https://www.linkedin.com/in/erickasmileyjames/" target="_blank" rel="noopener noreferrer">Ask about a booking ↗</a></div></div><div class="feature-panel warm"><span class="eyebrow">Rates</span><h2>Clear pricing before the move.</h2><p class="copy">Share the pickup and drop-off locations and what needs to be moved so the job can be scoped before scheduling.</p></div></div></section>
+<section class="section"><div class="container"><div class="price-grid"><article class="price-card"><span class="eyebrow">In town</span><strong class="price">$150</strong><p class="price-note">In-town delivery or moving service.</p></article><article class="price-card"><span class="eyebrow">Out of town</span><strong class="price">+$150</strong><p class="price-note">Additional out-of-town charge, bringing the listed base total to $300.</p></article><article class="price-card"><span class="eyebrow">Appliance removal</span><strong class="price">$300</strong><p class="price-note">Appliance removal service.</p></article></div><div class="notice">Out-of-town pricing is the $150 in-town rate plus an additional $150. Confirm distance, item details, access, and any disposal requirements when requesting a booking.</div></div></section>
+<section class="section"><div class="container split"><div class="feature-panel"><h2>Delivery and moving help</h2><p class="copy">Get help moving items in town or coordinating an out-of-town trip. Job details are confirmed before scheduling.</p></div><div class="feature-panel warm"><h2>Appliance removal</h2><p class="copy">Appliance removal is listed at $300. Share the appliance type, location, and access details when you ask about service.</p></div></div></section>
+<section class="section delivery-brand" aria-label="2 Boses Delivery Service">
+  <div class="container">
+    <a class="delivery-logo-link" href="assets/2_Boses%20Logo.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size 2 Boses Delivery Service logo"
+       data-default-image="assets/2_Boses%20Logo.png"
+       data-default-alt="2 Boses Delivery Service logo"
+       data-seasonal-image="assets/Halloween%20Tech%20Squirrel%20Shield.png"
+       data-seasonal-alt="Halloween Tech Squirrel Shield seasonal logo for 2 Boses Delivery Service"
+       data-seasonal-from="2026-10-24"
+       data-seasonal-until="2026-11-01">
+      <img class="delivery-logo" src="assets/2_Boses%20Logo.png" alt="2 Boses Delivery Service logo">
+    </a>
   </div>
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <div class="bg-brandNavy text-white rounded-2xl p-6 sm:p-8 space-y-3">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Local &amp; Regional Logistics</span>
-      <h1 class="font-display text-3xl sm:text-5xl">2 Boses <span class="text-rose-400">Delivery Service.</span></h1>
-      <p class="text-slate-200 text-sm sm:text-base max-w-2xl">
-        Straightforward pricing for in-town moves, out-of-town trips, and appliance removal.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandBlue rounded-2xl p-6 space-y-2">
-        <span class="text-xs font-bold uppercase text-brandBlue">In Town</span>
-        <div class="font-display text-4xl">$150</div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">Standard in-town delivery or moving service.</p>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandCrimson rounded-2xl p-6 space-y-2">
-        <span class="text-xs font-bold uppercase text-brandCrimson">Out of Town</span>
-        <div class="font-display text-4xl">+$150</div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">Additional out-of-town rate ($300 combined base).</p>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-brandEmerald rounded-2xl p-6 space-y-2">
-        <span class="text-xs font-bold uppercase text-emerald-600">Appliance Removal</span>
-        <div class="font-display text-4xl">$300</div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">Dedicated appliance hauling and removal service.</p>
-      </div>
-    </div>
-  </main>
-  <div id="privateDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-lg bg-white dark:bg-slate-900 text-brandNavy dark:text-slate-100 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
-      <div class="bg-brandNavy text-white px-5 py-4 flex items-center justify-between border-b border-white/15">
-        <div class="flex items-center gap-2.5">
-          <span id="drawerHeaderIcon" class="text-lg">🔒</span>
-          <div>
-            <h2 class="font-display text-base sm:text-lg tracking-wide">Private Ops &amp; Mission Calendar</h2>
-            <p class="text-[11px] text-slate-300">Hidden from public visitors • Local PIN session</p>
-          </div>
-        </div>
-        <button type="button" onclick="closePrivateDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer" aria-label="Close drawer">✕</button>
-      </div>
-      <div id="privateDrawerBody" class="flex-1 overflow-y-auto p-5"></div>
-    </div>
-  </div>
-
-  <div class="stripe-bar mt-auto" aria-hidden="true"></div>
-  <footer class="bg-brandNavy text-slate-300 py-7 text-center text-xs">
-    <div class="max-w-7xl mx-auto px-4 space-y-2.5">
-      <p class="font-display text-white text-sm">★ ERIC C. JAMES ("JJ") • SFC, RET. • 1VETTECH INFRASTRUCTURE LLC ★</p>
-      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
-        <a href="index.html" class="text-cyan-300 hover:underline">Command Hub</a>
-        <span class="text-slate-600">•</span>
-        <a href="bio.html" class="text-cyan-300 hover:underline">1VetTech &amp; Bio</a>
-        <span class="text-slate-600">•</span>
-        <a href="tycoon.html" class="text-cyan-300 hover:underline">Topology Tycoon</a>
-        <span class="text-slate-600">•</span>
-        <a href="ejpt.html" class="text-cyan-300 hover:underline">eJPT v2 Hub</a>
-        <span class="text-slate-600">•</span>
-        <a href="spanish.html" class="text-cyan-300 hover:underline">¡HolaMundo!</a>
-        <span class="text-slate-600">•</span>
-        <a href="defender-hunter.html" class="text-cyan-300 hover:underline">Defender Hunter</a>
-        <span class="text-slate-600">•</span>
-        <a href="delivery.html" class="text-cyan-300 hover:underline">2 Boses Delivery</a>
-        <span class="text-slate-600">•</span>
-        <a href="ads.html" class="text-cyan-300 hover:underline">Ads</a>
-      </div>
-      <p class="text-slate-400">LaGrange, Georgia • Serving Georgia &amp; Alabama • Enterprise IT • Zero-Trust Networks • Cybersecurity</p>
-    </div>
-  </footer>
-  <script src="assets/site.js"></script>
+</section>
+    <!-- Page content ends here. -->
+</main>
+<div id="site-footer"></div>
 </body>
 </html>
