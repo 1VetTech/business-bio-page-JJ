@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06111c">
+  <meta name="description" content="Play 1VetTech Network+ Cyber Jeopardy, a four-seat multiplayer practice game.">
+  <title>1VetTech Network+ Cyber Jeopardy</title>
+  <link rel="stylesheet" href="assets/jeopardy/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="window.__THREE_CDN_FAILED__=true"></script>
+  <script defer src="assets/jeopardy/game.js"></script>
+</head>
+<body>
+  <div id="scene3d" aria-hidden="true"></div>
+  <div class="stage-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-shield">1V</div>
+        <div>
+          <div class="brand-name"><span>1VET</span>TECH</div>
+          <div class="brand-subtitle">CYBER TOWER · NETWORK+ ARENA</div>
+        </div>
+      </div>
+      <div class="top-title">
+        <div class="eyebrow">FOUR SEATS. ONE NETWORK.</div>
+        <h1>CYBER <span>JEOPARDY</span></h1>
+      </div>
+      <div class="top-actions">
+        <a class="quiet-button" href="index.html">COMMAND HUB</a>
+        <div class="live-pill"><i></i> MATCH READY</div>
+        <button id="musicButton" class="quiet-button music-button" type="button" aria-pressed="false" title="Play Port Country Grammer">♪ PLAY MUSIC</button>
+        <button id="resetButton" class="quiet-button" type="button">NEW GAME</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="board-panel glass-panel" aria-labelledby="boardTitle">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">SELECT A CLUE</div>
+            <h2 id="boardTitle">Network+ Board</h2>
+          </div>
+          <div class="board-instructions"><span class="keycap">1–4</span> BUZZ IN <span class="divider">/</span> <span class="keycap">A–D</span> ANSWER</div>
+        </div>
+        <div id="board" class="board-grid" role="grid" aria-label="Jeopardy clue board"></div>
+        <div class="board-footer"><span>Original Network+ practice questions</span><span>100 Easy · 200–300 Core · 400 Scenario</span></div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="glass-panel standings-panel">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">LIVE SCORES</div><h2>Squad Standings</h2></div>
+            <div class="score-mark">✦</div>
+          </div>
+          <div id="scoreboard" class="scoreboard"></div>
+        </section>
+
+        <section class="incoming-card glass-panel" id="incomingCard">
+          <div class="incoming-icon">!</div>
+          <div class="incoming-copy">
+            <div class="eyebrow">SPECIAL ROUND · EVERY 4 CLUES</div>
+            <h3>INCOMING</h3>
+            <p>The display flashes. A tougher Network+ scenario arrives for <strong>800 points</strong>.</p>
+          </div>
+          <div class="incoming-ready"><span></span> STANDBY</div>
+        </section>
+
+        <section class="glass-panel rules-panel">
+          <div class="eyebrow">HOW TO PLAY</div>
+          <ol>
+            <li>Pick a category and point value.</li>
+            <li>First player to buzz gets the answer.</li>
+            <li>A wrong answer loses the clue value; the others can rebound.</li>
+            <li>Every fourth clue triggers an <b>INCOMING</b> high-level challenge.</li>
+          </ol>
+          <div class="practice-note">Network+ style practice · Not official exam questions</div>
+          <div class="answer-clock">
+            <label class="eyebrow" for="timePreset">ANSWER CLOCK</label>
+            <div class="clock-controls">
+              <select id="timePreset" aria-label="Choose answer time">
+                <option value="15">15 seconds</option>
+                <option value="20">20 seconds</option>
+                <option value="30" selected>30 seconds</option>
+                <option value="45">45 seconds</option>
+                <option value="60">60 seconds</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input id="customSeconds" type="number" min="10" max="180" step="5" value="45" aria-label="Custom answer time" hidden>
+              <button id="applyTime" class="clock-apply" type="button">SET</button>
+            </div>
+            <div id="clockStatus" class="clock-status" aria-live="polite">30 seconds per clue and rebound</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="players-section" aria-label="Four player podiums">
+      <div class="players-label"><span class="eyebrow">CONTESTANTS</span><span class="players-hint">Choose a portrait before a clue · buzz in from the question window</span></div>
+      <div id="players" class="players-row"></div>
+    </section>
+
+    <footer class="footerline"><span>1VETTECH · PROTECTING DATA. EMPOWERING VETERANS.</span><span>CYBER TOWER TRAINING SIMULATION</span></footer>
+  </div>
+
+  <div id="questionModal" class="modal-backdrop" hidden>
+    <section class="question-card" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+      <div class="question-topline"><span id="questionCategory" class="category-chip">CATEGORY</span><span id="questionValue" class="value-chip">$100</span></div>
+      <div class="question-meta"><span id="questionRound">JEOPARDY CLUE</span><span class="timer-wrap"><span id="timerBar"></span></span><span id="timerText">20</span></div>
+      <h2 id="questionTitle">Question</h2>
+      <div id="buzzButtons" class="buzz-buttons" aria-label="Buzz in by contestant"></div>
+      <div id="answerGrid" class="answer-grid"></div>
+      <div id="questionStatus" class="question-status" aria-live="polite">First player to buzz in may answer.</div>
+      <div id="explanation" class="explanation" hidden></div>
+      <button id="continueButton" class="continue-button" type="button" hidden>RETURN TO BOARD <span>→</span></button>
+    </section>
+  </div>
+
+  <div id="characterModal" class="modal-backdrop" hidden>
+    <section class="question-card character-card" role="dialog" aria-modal="true" aria-labelledby="characterPickerTitle">
+      <div class="question-topline"><span class="category-chip">CONTESTANT ROSTER</span><button id="closeCharacterButton" class="quiet-button" type="button">DONE</button></div>
+      <h2 id="characterPickerTitle">Choose a character</h2>
+      <p class="character-intro">Choose a portrait for this seat. Each character uses the same game rules and scoring.</p>
+      <div id="characterGrid" class="character-grid"></div>
+      <div class="character-footnote">Four contestants can play at once. A character already seated is unavailable to the other seats.</div>
+    </section>
+  </div>
+
+  <div id="incomingFlash" class="incoming-flash" aria-live="assertive" hidden>
+    <div class="flash-lines"></div>
+    <div class="flash-content"><span>! INCOMING !</span><strong>HIGH-LEVEL NETWORK+ CHALLENGE</strong><small>ALL OPERATORS — BUZZ IN</small></div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <video id="themeSong" src="assets/jeopardy/port-country-grammer.mp4" preload="metadata" loop playsinline aria-label="Port Country Grammer background song"></video>
+</body>
+</html>
