@@ -18,7 +18,7 @@ Multi-page web application for **1VetTech Infrastructure LLC** & **Eric C. James
 - `assets/site.js` — Shared navigation, theme toggle, PIN-locked Private Ops & Calendar drawer, and radio player.
 - `assets/jeopardy/` — Standalone Jeopardy game logic, styling, contestant portraits, and soundtrack.
 - `assets/tycoon.js`, `assets/ejpt.js`, `assets/spanish.js`, `assets/admin.js` — Module scripts.
-- `media/` — Drop local audio/video files (`t01.mp4`–`t11.mp4`, `verify.mp4`, `osi.mp4`) here for local playback.
+- Root-level `.mp3` files — Local tracks used by Network Warrior Radio on `bio.html`.
 
 ## Testing Locally in VS Code
 

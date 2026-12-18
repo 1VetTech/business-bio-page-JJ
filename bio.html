@@ -89,14 +89,14 @@
             Eric C. <span class="text-rose-400">James</span> <span class="text-2xl sm:text-4xl text-amber-300">("JJ")</span>
           </h1>
           <p class="text-base sm:text-lg font-bold text-emerald-300 tracking-wide">
-            Cybersecurity Specialist • Security Tool Builder • Former Top Secret Clearance Holder
+            Cyber Network Engineer • Cybersecurity Practitioner • Founder, 1VetTech Infrastructure LLC
           </p>
           <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Retired U.S. Army Sergeant First Class with 22 years of service, pursuing a <strong>B.S. in Cybersecurity with a minor in Data Analytics</strong> at Columbus State University. I protect business systems with practical access controls, endpoint hardening, secure configuration, and clear risk-to-action communication.
+            Retired U.S. Army Sergeant First Class with 22 years of service, pursuing a <strong>B.S. in Cybersecurity with a minor in Data Analytics</strong> at Columbus State University. Cybersecurity is my passion. I am building 1VetTech Infrastructure LLC as a virtual-business lab to track my progress, develop as a Cyber Network Engineer, and practice protecting real-world systems with practical security controls.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="#bio-enterprise" class="px-5 py-2.5 rounded-xl bg-brandCrimson hover:bg-rose-700 text-white font-bold text-sm shadow transition">Explore 1VetTech</a>
-            <a href="#bio-radio" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition">Network Warrior Radio</a>
+            <a href="#bio-radio" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition">COHORT-17 RADIO</a>
             <a href="jeopardy.html" class="px-5 py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-600 text-brandDeep font-extrabold text-sm transition">Play 1Vet Jeopardy</a>
           </div>
         </div>
@@ -130,7 +130,7 @@
         <div class="lg:col-span-7 space-y-4">
           <h2 class="font-display text-2xl sm:text-3xl text-brandNavy dark:text-white">Biography &amp; Leadership</h2>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Eric C. James ("JJ") is a cybersecurity specialist for a local business, a B.S. Cybersecurity student with a Data Analytics minor at Columbus State University, and a retired U.S. Army Sergeant First Class with 22 years of service. He applies access control, endpoint hardening, and secure configuration while building practical tools that help organizations detect and reduce risk.
+            Eric C. James ("JJ") is a Cyber Network Engineer and cybersecurity practitioner, a B.S. Cybersecurity student with a Data Analytics minor at Columbus State University, and a retired U.S. Army Sergeant First Class with 22 years of service. He is building 1VetTech Infrastructure LLC as a virtual-business lab to track his progress, strengthen his network-engineering skills, and practice protecting real-world systems.
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
             He developed an automated, secure workflow that connects inventory data, Google Sheets, Python scripts, and a company website. He also builds Defender PrimeScan, a Python security platform with a real-time network dashboard, LAN device discovery, Windows Firewall and iptables automation, and phishing analysis. The tool's AI-assisted risk summary uses a Detect, Analyze, Explain, Recommend, Human-Approval workflow to keep people in control of security decisions.
@@ -224,20 +224,21 @@
         </div>
 
         <div class="bg-brandDeep/80 border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
-          <div id="nw-count" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track 1 of 11</div>
+          <div id="nw-count" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track 1 of 9</div>
           <h3 id="nw-title" class="font-display text-2xl sm:text-3xl">Troubleshoot The Game</h3>
           <p id="nw-focus" class="text-xs sm:text-sm text-slate-300">Focus: Systematic fault isolation and step-by-step verification.</p>
           <div class="flex items-center gap-3">
-            <button type="button" id="nw-prev" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏮</button>
-            <button type="button" id="nw-play" class="w-14 h-14 rounded-full bg-brandCrimson hover:bg-rose-700 text-white text-lg font-bold flex items-center justify-center shadow-lg transition cursor-pointer">▶</button>
-            <button type="button" id="nw-next" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏭</button>
+            <button type="button" id="nw-prev" aria-label="Previous track" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏮</button>
+            <button type="button" id="nw-play" aria-label="Play current track" class="w-14 h-14 rounded-full bg-brandCrimson hover:bg-rose-700 text-white text-lg font-bold flex items-center justify-center shadow-lg transition cursor-pointer">▶</button>
+            <button type="button" id="nw-next" aria-label="Next track" class="w-10 h-10 rounded-full border border-white/40 hover:bg-white hover:text-brandNavy flex items-center justify-center transition cursor-pointer">⏭</button>
             <div class="flex-1 flex items-center gap-2 text-xs text-slate-300 ml-2">
               <span id="nw-cur">0:00</span>
-              <input id="nw-bar" type="range" min="0" max="100" value="0" class="flex-1 accent-emerald-400 cursor-pointer" />
-              <span id="nw-dur">3:01</span>
+              <input id="nw-bar" type="range" min="0" max="100" value="0" aria-label="Seek in current track" class="flex-1 accent-emerald-400 cursor-pointer" />
+              <span id="nw-dur">0:00</span>
             </div>
           </div>
           <audio id="nw-audio" preload="none"></audio>
+          <p id="nw-status" role="status" aria-live="polite" class="text-xs text-slate-300">Choose a track and press play to listen.</p>
           <ul id="nw-playlist" class="divide-y divide-white/10 max-h-60 overflow-y-auto border border-white/10 rounded-xl bg-brandNavy/60 text-xs sm:text-sm"></ul>
         </div>
 
